@@ -1,4 +1,4 @@
-/* Oson fan: komponentlar. Faqat tokens.css dagi tokenlardan foydalanadi. */
+/* «Oson fan»: компоненты. Используют только токены из tokens.css. */
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
@@ -12,8 +12,9 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
 [hidden] { display: none !important; }
-h1 { font-size: var(--fs-h1); line-height: 1.05; margin: 6px 0 10px; font-weight: 700; }
-h2 { font-size: var(--fs-xl); line-height: 1.15; margin: 0 0 var(--sp-3); }
+h1, h2, .brand, .score, .stat b, .big .f, .code { font-family: var(--font-head); letter-spacing: -.01em; }
+h1 { font-size: var(--fs-h1); line-height: 1.1; margin: 10px 0 12px; font-weight: 600; }
+h2 { font-size: var(--fs-xl); line-height: 1.2; margin: 0 0 var(--sp-3); font-weight: 600; }
 
 /* ---------- Tugmalar ---------- */
 .btn {
@@ -29,27 +30,29 @@ h2 { font-size: var(--fs-xl); line-height: 1.15; margin: 0 0 var(--sp-3); }
 .btn:disabled { opacity: .5; cursor: default; }
 .icon-btn {
   width: var(--tap); height: var(--tap); border-radius: var(--r-full); border: 0;
-  background: rgba(255, 255, 255, .16); color: inherit; display: grid; place-items: center;
+  background: var(--surface); color: inherit; display: grid; place-items: center;
 }
 .icon-btn svg { width: 22px; height: 22px; }
 
 /* ---------- Yuqori panel ---------- */
 header {
   position: sticky; top: 0; z-index: 10;
-  background: var(--c); color: var(--on-c);
+  background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--ink);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
   padding: calc(10px + env(safe-area-inset-top, 0px)) max(4vw, 16px, env(safe-area-inset-right, 0px)) 10px max(4vw, 16px, env(safe-area-inset-left, 0px));
   display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
 }
-header .brand { font-size: var(--fs-l); font-weight: 700; margin-right: auto; color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-header .brand svg { width: 28px; height: 28px; }
-.seg { display: flex; background: rgba(255, 255, 255, .16); border-radius: var(--r-full); padding: 4px; }
+header .brand { font-size: 18px; font-weight: 600; margin-right: auto; color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+header .brand svg { width: 30px; height: 30px; color: var(--c); }
+.seg { display: flex; background: var(--surface); border-radius: var(--r-full); padding: 4px; }
 .seg button { border: 0; background: none; color: inherit; padding: 8px 18px; border-radius: var(--r-full); min-height: 40px; font-weight: 600; }
-.seg button[aria-pressed="true"] { background: var(--bg); color: var(--c); }
+.seg button[aria-pressed="true"] { background: var(--c); color: var(--on-c); box-shadow: var(--shadow); }
 .prog { display: flex; align-items: center; gap: 10px; font-size: var(--fs-s); }
-.prog i { display: block; width: 110px; height: 8px; background: rgba(255, 255, 255, .3); border-radius: 9px; overflow: hidden; }
-.prog i span { display: block; height: 100%; background: currentColor; transition: width .4s var(--ease); }
+.prog i { display: block; width: 110px; height: 8px; background: var(--surface-2); border-radius: 9px; overflow: hidden; }
+.prog i span { display: block; height: 100%; background: var(--c); transition: width .4s var(--ease); }
 .tools { display: flex; gap: 6px; }
-.sync { font-size: var(--fs-xs); opacity: .85; }
+.sync { font-size: var(--fs-xs); color: var(--mute); align-self: center; }
 
 /* ---------- Asosiy tuzilma ---------- */
 .wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
@@ -72,7 +75,7 @@ aside h3:first-child { margin-top: 0; }
 main { padding: 28px max(4vw, 16px, env(safe-area-inset-right, 0px)) 64px max(4vw, 16px, env(safe-area-inset-left, 0px)); }
 
 /* ---------- Dars ---------- */
-.kick { font-size: var(--fs-s); color: var(--c); font-weight: 600; margin: 0; }
+.kick { display: inline-block; font-size: var(--fs-xs); color: var(--c); font-weight: 600; margin: 0; padding: 5px 12px; border-radius: var(--r-full); background: color-mix(in srgb, var(--c) 12%, transparent); }
 .gist { font-size: var(--fs-l); max-width: 62ch; margin: 0 0 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-s); color: var(--mute); margin-bottom: 22px; }
 .chip {
@@ -83,7 +86,7 @@ main { padding: 28px max(4vw, 16px, env(safe-area-inset-right, 0px)) 64px max(4v
 .chip:hover { border-color: var(--c); color: var(--c); }
 .chip.ok { border-color: var(--ok); color: var(--ok); }
 .stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.fig { background: var(--surface); border-radius: var(--r-l); padding: 18px; min-height: 340px; display: flex; flex-direction: column; }
+.fig { background: var(--surface) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 22px 22px; border: 1px solid var(--line); border-radius: var(--r-l); padding: 18px; min-height: 340px; display: flex; flex-direction: column; }
 .fig svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
 .ctl { display: grid; gap: 6px; margin-top: 12px; }
 .ctl label { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 4.5em; gap: 10px; align-items: center; font-size: var(--fs-s); }
@@ -92,14 +95,14 @@ input[type=range] { width: 100%; accent-color: var(--c); height: var(--tap); mar
 .read { font-size: var(--fs-s); color: var(--mute); margin: 10px 0 0; }
 .read strong { color: var(--ink); }
 .big { flex: 1; display: grid; place-items: center; text-align: center; align-content: center; gap: 10px; }
-.big .f { font-size: clamp(32px, 5vw, 54px); font-weight: 700; color: var(--c); line-height: 1.1; overflow-wrap: anywhere; }
+.big .f { font-size: clamp(28px, 4.6vw, 48px); font-weight: 600; color: var(--c); line-height: 1.1; overflow-wrap: anywhere; }
 .big p { margin: 0; color: var(--mute); max-width: 34ch; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
-.steps li > span { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: var(--on-c); display: grid; place-items: center; font-weight: 700; }
+.steps li > span { width: 34px; height: 34px; border-radius: 11px; background: var(--c); color: var(--on-c); display: grid; place-items: center; font-weight: 700; }
 .steps p { margin: 4px 0 0; }
-.life { margin-top: 20px; border-left: 4px solid var(--c); padding: 6px 0 6px 14px; }
-.life b { display: block; font-size: var(--fs-s); color: var(--c); }
+.life { margin-top: 22px; background: color-mix(in srgb, var(--c) 8%, var(--bg)); border-radius: var(--r-m); padding: 14px 16px; }
+.life b { display: block; font-size: var(--fs-xs); color: var(--c); margin-bottom: 2px; }
 
 /* ---------- Test ---------- */
 .quiz { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 24px; max-width: 900px; }
@@ -119,7 +122,7 @@ input[type=range] { width: 100%; accent-color: var(--c); height: var(--tap); mar
 .opt:disabled { cursor: default; color: var(--ink); opacity: 1; }
 .fb { min-height: 1.5em; margin: 12px 0 0; }
 .result { background: var(--surface); border-radius: var(--r-l); padding: 22px; display: grid; gap: 6px; }
-.result .score { font-size: 44px; font-weight: 700; line-height: 1; color: var(--c); }
+.result .score { font-size: 44px; font-weight: 600; line-height: 1; color: var(--c); }
 .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
 /* ---------- Kartalar, formalar, jadval ---------- */
@@ -127,7 +130,7 @@ input[type=range] { width: 100%; accent-color: var(--c); height: var(--tap); mar
 .card { background: var(--surface); border-radius: var(--r-l); padding: 22px; margin-bottom: 18px; }
 .card h2 { font-size: var(--fs-l); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.stat b { display: block; font-size: 34px; line-height: 1.1; color: var(--c); }
+.stat b { display: block; font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--c); }
 .stat span { color: var(--mute); font-size: var(--fs-s); }
 .meter { height: 10px; border-radius: 10px; background: var(--line); overflow: hidden; margin-top: 8px; }
 .meter span { display: block; height: 100%; background: var(--c); }
@@ -149,7 +152,7 @@ input[type=range] { width: 100%; accent-color: var(--c); height: var(--tap); mar
 table { border-collapse: collapse; width: 100%; font-size: var(--fs-s); }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
 th { color: var(--mute); font-weight: 600; }
-.code { font-size: 22px; font-weight: 700; letter-spacing: .08em; color: var(--c); }
+.code { font-size: 20px; font-weight: 600; letter-spacing: .08em; color: var(--c); }
 .muted { color: var(--mute); }
 
 /* ---------- Banner va xabar ---------- */

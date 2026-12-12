@@ -1,311 +1,311 @@
 -- AVTOMATIK YASALGAN: node scripts/gen-seed.mjs. Qo'lda tahrirlamang.
 begin;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-1', 'fz', 1, true, 'Kattaliklar va birliklar', 'Fizika dunyoni o''lchaydi: har bir narsaning soni va birligi bor.', 'm · s · kg', 'Uzunlik metrda, vaqt sekundda, massa kilogrammda o''lchanadi.', null, array[]::text[], array['Kattalik: o''lchasa bo''ladigan narsa, masalan uzunlik, vaqt yoki massa.','Birlik: shu narsani nima bilan o''lchashimiz. 2 metr, 5 sekund, 3 kilogramm.','Katta va kichik sonlarni daraja bilan yozamiz: 3 000 000 = 3·10⁶.']::text[], 'Telefoningiz 200 gramm, ya''ni 0,2 kg. Maktabgacha 1,5 km, ya''ni 1500 m.')
+values ('fz-1', 'fz', 1, true, 'Величины и единицы', 'Физика измеряет мир: у всего есть число и единица измерения.', 'м · с · кг', 'Длину измеряют в метрах, время в секундах, массу в килограммах.', null, array[]::text[], array['Величина — то, что можно измерить: длина, время или масса.','Единица — то, чем мы измеряем: 2 метра, 5 секунд, 3 килограмма.','Большие и маленькие числа записывают через степень: 3 000 000 = 3·10⁶.']::text[], 'Ваш телефон весит 200 граммов, то есть 0,2 кг. До школы 1,5 км, то есть 1500 м.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-1-1', 'fz-1', 1, '1 km necha metr?', array['100 m','1000 m','10 000 m']::text[], 1, 'Kilo- degani 1000 marta. 1 km = 1000 m.')
+values ('fz-1-1', 'fz-1', 1, 'Сколько метров в 1 км?', array['100 м','1000 м','10 000 м']::text[], 1, 'Приставка «кило» означает 1000. 1 км = 1000 м.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-1-2', 'fz-1', 2, '1 soat necha sekund?', array['60 s','600 s','3600 s']::text[], 2, '60 minut × 60 sekund = 3600 s.')
+values ('fz-1-2', 'fz-1', 2, 'Сколько секунд в 1 часе?', array['60 с','600 с','3600 с']::text[], 2, '60 минут × 60 секунд = 3600 с.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-1-3', 'fz-1', 3, '0,5 kg necha gramm?', array['50 g','500 g','5000 g']::text[], 1, '1 kg = 1000 g, demak 0,5 kg = 500 g.')
+values ('fz-1-3', 'fz-1', 3, 'Сколько граммов в 0,5 кг?', array['50 г','500 г','5000 г']::text[], 1, '1 кг = 1000 г, значит 0,5 кг = 500 г.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-2', 'fz', 2, true, 'Harakat va kuch', 'Kuch jismni tezlatadi, sekinlatadi yoki yo''nalishini o''zgartiradi.', 'F = m·a', 'Kuch = massa × tezlanish. Birligi: nyuton (N).', null, array[]::text[], array['Tezlik: bir sekundda qancha yo''l bosilgani (m/s).','Tezlanish: tezlik har sekundda qanchaga o''zgarayotgani.','Og''ir jismni tezlatish uchun kattaroq kuch kerak. Bu Nyutonning ikkinchi qonuni.']::text[], 'Bo''sh aravani itarish oson, to''la aravani itarish qiyin: massa katta, kuch ham ko''proq kerak.')
+values ('fz-2', 'fz', 2, true, 'Движение и сила', 'Сила разгоняет тело, тормозит его или меняет направление движения.', 'F = m·a', 'Сила = масса × ускорение. Единица: ньютон (Н).', null, array[]::text[], array['Скорость — какой путь тело проходит за одну секунду (м/с).','Ускорение — на сколько скорость меняется каждую секунду.','Чтобы разогнать тяжёлое тело, нужна бо́льшая сила. Это второй закон Ньютона.']::text[], 'Пустую тележку толкать легко, полную — тяжело: масса больше, и сила нужна больше.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-2-1', 'fz-2', 1, 'Massa 2 kg, tezlanish 3 m/s². Kuch qancha?', array['5 N','6 N','1,5 N']::text[], 1, 'F = m·a = 2·3 = 6 N.')
+values ('fz-2-1', 'fz-2', 1, 'Масса 2 кг, ускорение 3 м/с². Чему равна сила?', array['5 Н','6 Н','1,5 Н']::text[], 1, 'F = m·a = 2·3 = 6 Н.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-2-2', 'fz-2', 2, 'Tezlik 10 m/s. 5 sekundda qancha yo''l bosiladi?', array['2 m','15 m','50 m']::text[], 2, 's = v·t = 10·5 = 50 m.')
+values ('fz-2-2', 'fz-2', 2, 'Скорость 10 м/с. Какой путь пройдёт тело за 5 секунд?', array['2 м','15 м','50 м']::text[], 2, 's = v·t = 10·5 = 50 м.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-2-3', 'fz-2', 3, 'Kuchning birligi qaysi?', array['Joul','Nyuton','Vatt']::text[], 1, 'Kuch nyutonda (N) o''lchanadi.')
+values ('fz-2-3', 'fz-2', 3, 'В чём измеряется сила?', array['В джоулях','В ньютонах','В ваттах']::text[], 1, 'Сила измеряется в ньютонах (Н).')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-3', 'fz', 3, true, 'Energiya', 'Energiya ish bajarish qobiliyati. U yo''qolmaydi, faqat bir turdan boshqasiga o''tadi.', 'E = mgh', 'Balandlikdagi jism energiyasi. Tushganda harakat energiyasiga aylanadi.', null, array[]::text[], array['Kinetik energiya harakatdagi jismda bo''ladi.','Potensial energiya balandlikdagi yoki siqilgan jismda bo''ladi.','Energiya saqlanadi: chiroq elektr energiyasini yorug''lik va issiqlikka aylantiradi.']::text[], 'Velosipedda tepalikdan tushayotganingizda balandlik energiyasi tezlikka aylanadi.')
+values ('fz-3', 'fz', 3, true, 'Энергия', 'Энергия — способность совершать работу. Она не исчезает, а только переходит из одного вида в другой.', 'E = mgh', 'Энергия тела на высоте. При падении она превращается в энергию движения.', null, array[]::text[], array['Кинетическая энергия есть у движущегося тела.','Потенциальная энергия есть у тела на высоте или у сжатой пружины.','Энергия сохраняется: лампа превращает электрическую энергию в свет и тепло.']::text[], 'Когда вы съезжаете на велосипеде с горки, энергия высоты превращается в скорость.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-3-1', 'fz-3', 1, 'Energiya haqida qaysi gap to''g''ri?', array['U yo''qolib ketadi','U bir turdan boshqasiga o''tadi','U faqat elektrda bo''ladi']::text[], 1, 'Energiya saqlanish qonuni: u yo''qolmaydi, faqat aylanadi.')
+values ('fz-3-1', 'fz-3', 1, 'Какое утверждение об энергии верно?', array['Она исчезает','Она переходит из одного вида в другой','Она бывает только в электричестве']::text[], 1, 'Закон сохранения энергии: она не исчезает, а только превращается.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-3-2', 'fz-3', 2, 'Energiyaning birligi qaysi?', array['Joul (J)','Amper (A)','Metr (m)']::text[], 0, 'Energiya va ish joulda o''lchanadi.')
+values ('fz-3-2', 'fz-3', 2, 'В чём измеряется энергия?', array['В джоулях (Дж)','В амперах (А)','В метрах (м)']::text[], 0, 'Энергию и работу измеряют в джоулях.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-3-3', 'fz-3', 3, 'Tepadan tushayotgan to''pda qaysi energiya ortadi?', array['Potensial','Kinetik','Hech biri']::text[], 1, 'Balandlik kamayadi, tezlik ortadi, demak kinetik energiya ortadi.')
+values ('fz-3-3', 'fz-3', 3, 'Мяч падает сверху. Какая энергия растёт?', array['Потенциальная','Кинетическая','Никакая']::text[], 1, 'Высота уменьшается, скорость растёт, значит растёт кинетическая энергия.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-4', 'fz', 4, true, 'Elektr toki', 'Tok bu simdagi zaryadlarning oqimi. Kuchlanish ularni itaradi, qarshilik esa to''sib turadi.', null, null, 'ohm', array[]::text[], array['Kuchlanish (U, voltda) quvurdagi suv bosimiga o''xshaydi.','Qarshilik (R, omda) quvurning torligiga o''xshaydi.','Tok kuchi (I, amperda) I = U / R. Bu Om qonuni.']::text[], 'Telefon quvvatlagichi 5 V beradi. Zaryad tezligi tok kuchiga bog''liq.')
+values ('fz-4', 'fz', 4, true, 'Электрический ток', 'Ток — это поток зарядов по проводу. Напряжение их толкает, а сопротивление мешает.', null, null, 'ohm', array[]::text[], array['Напряжение (U, в вольтах) похоже на давление воды в трубе.','Сопротивление (R, в омах) похоже на узость трубы.','Сила тока (I, в амперах) I = U / R. Это закон Ома.']::text[], 'Зарядка телефона даёт 5 В. Скорость зарядки зависит от силы тока.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-4-1', 'fz-4', 1, 'U = 12 V, R = 4 Ω. Tok kuchi qancha?', array['3 A','48 A','8 A']::text[], 0, 'I = U / R = 12 / 4 = 3 A.')
+values ('fz-4-1', 'fz-4', 1, 'U = 12 В, R = 4 Ом. Чему равна сила тока?', array['3 А','48 А','8 А']::text[], 0, 'I = U / R = 12 / 4 = 3 А.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-4-2', 'fz-4', 2, 'Kuchlanish o''zgarmay, qarshilik ortsa, tok nima bo''ladi?', array['Ortadi','Kamayadi','O''zgarmaydi']::text[], 1, 'I = U / R: maxraj kattalashsa, tok kamayadi.')
+values ('fz-4-2', 'fz-4', 2, 'Напряжение не меняется, а сопротивление растёт. Что будет с током?', array['Вырастет','Уменьшится','Не изменится']::text[], 1, 'I = U / R: знаменатель растёт, ток уменьшается.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-4-3', 'fz-4', 3, 'Kuchlanishning birligi qaysi?', array['Volt','Om','Amper']::text[], 0, 'Kuchlanish voltda (V) o''lchanadi.')
+values ('fz-4-3', 'fz-4', 3, 'В чём измеряется напряжение?', array['В вольтах','В омах','В амперах']::text[], 0, 'Напряжение измеряется в вольтах (В).')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-5', 'fz', 5, false, 'Magnit maydon', 'Tok o''tayotgan sim atrofida magnit maydon paydo bo''ladi.', 'B', 'Magnit induksiyasi. Birligi: tesla (Tl).', null, array['fz-4']::text[], array['Magnitning shimoliy (N) va janubiy (S) qutblari bor.','Tok o''tayotgan sim kompas strelkasini buradi, demak tok magnit hosil qiladi.','Maydon kuchini B harfi bilan belgilaymiz.']::text[], 'Eshik qo''ng''irog''i va dinamik ichida tok magnitga aylanadi.')
+values ('fz-5', 'fz', 5, false, 'Магнитное поле', 'Вокруг провода с током возникает магнитное поле.', 'B', 'Магнитная индукция. Единица: тесла (Тл).', null, array['fz-4']::text[], array['У магнита есть северный (N) и южный (S) полюсы.','Провод с током поворачивает стрелку компаса — значит, ток создаёт магнит.','Силу поля обозначают буквой B.']::text[], 'В дверном звонке и динамике ток превращается в магнит.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-5-1', 'fz-5', 1, 'Sim atrofida magnit maydonni nima hosil qiladi?', array['Simning rangi','Simdagi tok','Simning uzunligi']::text[], 1, 'Harakatlanayotgan zaryadlar, ya''ni tok, magnit maydon hosil qiladi.')
+values ('fz-5-1', 'fz-5', 1, 'Что создаёт магнитное поле вокруг провода?', array['Цвет провода','Ток в проводе','Длина провода']::text[], 1, 'Движущиеся заряды, то есть ток, создают магнитное поле.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-5-2', 'fz-5', 2, 'Ikki magnitning bir xil qutblari nima qiladi?', array['Tortishadi','Itarishadi','Ta''sir qilmaydi']::text[], 1, 'Bir xil qutblar itarishadi, har xil qutblar tortishadi.')
+values ('fz-5-2', 'fz-5', 2, 'Что делают одноимённые полюсы двух магнитов?', array['Притягиваются','Отталкиваются','Не действуют друг на друга']::text[], 1, 'Одноимённые полюсы отталкиваются, разноимённые притягиваются.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-5-3', 'fz-5', 3, 'Magnit induksiyasining birligi qaysi?', array['Tesla','Gers','Nyuton']::text[], 0, 'B teslada (Tl) o''lchanadi.')
+values ('fz-5-3', 'fz-5', 3, 'В чём измеряется магнитная индукция?', array['В теслах','В герцах','В ньютонах']::text[], 0, 'B измеряется в теслах (Тл).')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-6', 'fz', 6, false, 'Elektromagnit induksiya', 'Magnit g''altakka nisbatan harakatlansa, g''altakda tok hosil bo''ladi. Magnit qancha tez harakatlansa, tok shuncha kuchli.', null, null, 'ind', array['fz-4','fz-5']::text[], array['G''altak orqali o''tayotgan magnit maydon miqdorini magnit oqimi (Φ) deymiz.','Oqim o''zgarsa, g''altakda EYuK, ya''ni kuchlanish paydo bo''ladi.','Faradey qonuni: ℰ = −ΔΦ/Δt. O''zgarish qanchalik tez bo''lsa, kuchlanish shuncha katta.']::text[], 'Elektr stansiyasidagi generator aynan shunday ishlaydi: magnit aylanadi va simda tok hosil bo''ladi.')
+values ('fz-6', 'fz', 6, false, 'Электромагнитная индукция', 'Если магнит движется относительно катушки, в катушке возникает ток. Чем быстрее движется магнит, тем сильнее ток.', null, null, 'ind', array['fz-4','fz-5']::text[], array['Количество магнитного поля, проходящего через катушку, называют магнитным потоком (Φ).','Когда поток меняется, в катушке появляется ЭДС, то есть напряжение.','Закон Фарадея: ℰ = −ΔΦ/Δt. Чем быстрее изменение, тем больше напряжение.']::text[], 'Генератор электростанции работает именно так: магнит вращается, и в проводах возникает ток.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-6-1', 'fz-6', 1, 'Magnit g''altak ichida qimirlamay tursa, tok qanday bo''ladi?', array['Juda kuchli','Nolga teng','Teskari yo''nalishda']::text[], 1, 'Oqim o''zgarmayapti, shuning uchun induksiya toki ham yo''q.')
+values ('fz-6-1', 'fz-6', 1, 'Магнит неподвижно лежит внутри катушки. Какой будет ток?', array['Очень сильный','Равен нулю','Обратного направления']::text[], 1, 'Поток не меняется, поэтому индукционного тока нет.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-6-2', 'fz-6', 2, 'Magnitni tezroq harakatlantirsak, induksiya toki nima bo''ladi?', array['Kuchayadi','Kamayadi','Yo''qoladi']::text[], 0, 'Oqim tezroq o''zgaradi, demak EYuK va tok kattaroq.')
+values ('fz-6-2', 'fz-6', 2, 'Магнит двигают быстрее. Что будет с индукционным током?', array['Усилится','Ослабнет','Исчезнет']::text[], 0, 'Поток меняется быстрее, значит ЭДС и ток больше.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-6-3', 'fz-6', 3, 'Faradey qonuni qaysi?', array['ℰ = −ΔΦ/Δt','F = m·a','I = U/R']::text[], 0, 'Induksiya EYuK oqimning o''zgarish tezligiga teng.')
+values ('fz-6-3', 'fz-6', 3, 'Какая формула выражает закон Фарадея?', array['ℰ = −ΔΦ/Δt','F = m·a','I = U/R']::text[], 0, 'ЭДС индукции равна скорости изменения потока.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-7', 'fz', 7, false, 'Mexanik tebranishlar', 'Tebranish bu bir xil vaqtda qaytariladigan harakat. Arg''imchoq bunga misol.', 'T = 2π√(l/g)', 'Mayatnik davri ip uzunligiga bog''liq, yukning massasiga esa bog''liq emas.', null, array['fz-2','fz-3']::text[], array['Davr (T) bitta to''liq tebranishga ketgan vaqt.','Chastota (ν) bir sekunddagi tebranishlar soni: ν = 1/T, birligi gers (Hz).','Ip uzun bo''lsa, mayatnik sekinroq tebranadi.']::text[], 'Devor soatidagi mayatnik vaqtni aynan shu qonun bilan o''lchaydi.')
+values ('fz-7', 'fz', 7, false, 'Механические колебания', 'Колебание — движение, которое повторяется через равные промежутки времени. Пример — качели.', 'T = 2π√(l/g)', 'Период маятника зависит от длины нити, но не зависит от массы груза.', null, array['fz-2','fz-3']::text[], array['Период (T) — время одного полного колебания.','Частота (ν) — число колебаний за одну секунду: ν = 1/T, единица — герц (Гц).','Чем длиннее нить, тем медленнее качается маятник.']::text[], 'Маятник настенных часов отсчитывает время именно по этому закону.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-7-1', 'fz-7', 1, 'Davr 0,5 s. Chastota qancha?', array['0,5 Hz','2 Hz','5 Hz']::text[], 1, 'ν = 1/T = 1/0,5 = 2 Hz.')
+values ('fz-7-1', 'fz-7', 1, 'Период 0,5 с. Чему равна частота?', array['0,5 Гц','2 Гц','5 Гц']::text[], 1, 'ν = 1/T = 1/0,5 = 2 Гц.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-7-2', 'fz-7', 2, 'Mayatnik ipini uzaytirsak, davr nima bo''ladi?', array['Ortadi','Kamayadi','O''zgarmaydi']::text[], 0, 'T = 2π√(l/g): l kattalashsa, T ham kattalashadi.')
+values ('fz-7-2', 'fz-7', 2, 'Нить маятника удлинили. Что будет с периодом?', array['Увеличится','Уменьшится','Не изменится']::text[], 0, 'T = 2π√(l/g): если l растёт, растёт и T.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-7-3', 'fz-7', 3, 'Yukni og''irroq qilsak, mayatnik davri nima bo''ladi?', array['Ortadi','Kamayadi','O''zgarmaydi']::text[], 2, 'Formulada massa yo''q, shuning uchun davr o''zgarmaydi.')
+values ('fz-7-3', 'fz-7', 3, 'Груз сделали тяжелее. Что будет с периодом маятника?', array['Увеличится','Уменьшится','Не изменится']::text[], 2, 'В формуле нет массы, поэтому период не меняется.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-8', 'fz', 8, false, 'Elektromagnit to''lqinlar', 'Radio, Wi‑Fi, yorug''lik va rentgen nurlari bir oilaga mansub. Ular faqat to''lqin uzunligi bilan farqlanadi.', 'c = λ·ν', 'Tezlik = to''lqin uzunligi × chastota. c ≈ 3·10⁸ m/s.', null, array['fz-5','fz-6']::text[], array['O''zgaruvchan elektr maydon magnit maydon hosil qiladi va aksincha.','Bu jarayon fazoda to''lqin bo''lib tarqaladi.','Barcha elektromagnit to''lqinlar vakuumda bir xil tezlikda, c bilan yuradi.']::text[], 'Telefoningiz qo''ng''iroq paytida minoraga elektromagnit to''lqin yuboradi.')
+values ('fz-8', 'fz', 8, false, 'Электромагнитные волны', 'Радио, Wi‑Fi, свет и рентгеновские лучи — одна семья. Они отличаются только длиной волны.', 'c = λ·ν', 'Скорость = длина волны × частота. c ≈ 3·10⁸ м/с.', null, array['fz-5','fz-6']::text[], array['Переменное электрическое поле создаёт магнитное, и наоборот.','Этот процесс распространяется в пространстве как волна.','Все электромагнитные волны в вакууме движутся с одной скоростью — c.']::text[], 'Во время звонка ваш телефон посылает на вышку электромагнитную волну.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-8-1', 'fz-8', 1, 'Qaysi biri elektromagnit to''lqin EMAS?', array['Radio to''lqin','Tovush','Yorug''lik']::text[], 1, 'Tovush havo zarralarining tebranishi. U mexanik to''lqin.')
+values ('fz-8-1', 'fz-8', 1, 'Что из этого НЕ электромагнитная волна?', array['Радиоволна','Звук','Свет']::text[], 1, 'Звук — это колебания частиц воздуха, то есть механическая волна.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-8-2', 'fz-8', 2, 'Elektromagnit to''lqinlarning vakuumdagi tezligi qancha?', array['340 m/s','3·10⁸ m/s','1000 km/s']::text[], 1, 'Yorug''lik tezligi c ≈ 300 000 km/s.')
+values ('fz-8-2', 'fz-8', 2, 'Какова скорость электромагнитных волн в вакууме?', array['340 м/с','3·10⁸ м/с','1000 км/с']::text[], 1, 'Скорость света c ≈ 300 000 км/с.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-8-3', 'fz-8', 3, 'Chastota ortsa, to''lqin uzunligi nima bo''ladi?', array['Ortadi','Kamayadi','O''zgarmaydi']::text[], 1, 'λ = c/ν: c o''zgarmas, ν ortsa λ kamayadi.')
+values ('fz-8-3', 'fz-8', 3, 'Частота растёт. Что будет с длиной волны?', array['Увеличится','Уменьшится','Не изменится']::text[], 1, 'λ = c/ν: c постоянна, при росте ν длина λ уменьшается.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-9', 'fz', 9, false, 'Yorug''lik va optika', 'Yorug''lik to''g''ri chiziq bo''ylab tarqaladi, oynadan qaytadi va suvga kirganda sinadi.', 'n = c / v', 'Sindirish ko''rsatkichi: muhitda yorug''lik necha marta sekinlashadi.', null, array['fz-8']::text[], array['Qaytish: tushish burchagi qaytish burchagiga teng.','Sinish: yorug''lik boshqa muhitga o''tganda yo''nalishini o''zgartiradi.','Linza yorug''likni bir nuqtaga yig''adi. Ko''zoynak va kamera shunday ishlaydi.']::text[], 'Suvdagi qoshiq singan bo''lib ko''rinadi. Bu yorug''likning sinishi.')
+values ('fz-9', 'fz', 9, false, 'Свет и оптика', 'Свет распространяется по прямой, отражается от зеркала и преломляется, когда входит в воду.', 'n = c / v', 'Показатель преломления: во сколько раз свет замедляется в среде.', null, array['fz-8']::text[], array['Отражение: угол падения равен углу отражения.','Преломление: при переходе в другую среду свет меняет направление.','Линза собирает свет в одну точку. Так работают очки и камера.']::text[], 'Ложка в стакане воды кажется сломанной. Это преломление света.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-9-1', 'fz-9', 1, 'Suvda yorug''lik tezligi havodagidan qanday?', array['Kattaroq','Kichikroq','Bir xil']::text[], 1, 'Suvda n ≈ 1,33, shuning uchun yorug''lik sekinroq yuradi.')
+values ('fz-9-1', 'fz-9', 1, 'Как скорость света в воде соотносится со скоростью в воздухе?', array['Больше','Меньше','Одинакова']::text[], 1, 'У воды n ≈ 1,33, поэтому свет в ней идёт медленнее.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-9-2', 'fz-9', 2, 'Tushish burchagi 30°. Qaytish burchagi qancha?', array['30°','60°','90°']::text[], 0, 'Qaytish qonuni: burchaklar teng.')
+values ('fz-9-2', 'fz-9', 2, 'Угол падения 30°. Чему равен угол отражения?', array['30°','60°','90°']::text[], 0, 'Закон отражения: углы равны.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-9-3', 'fz-9', 3, 'Ko''zoynakda nima ishlatiladi?', array['Linza','Magnit','Rezistor']::text[], 0, 'Linza yorug''likni sindirib, tasvirni to''g''rilaydi.')
+values ('fz-9-3', 'fz-9', 3, 'Что используется в очках?', array['Линза','Магнит','Резистор']::text[], 0, 'Линза преломляет свет и исправляет изображение.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-10', 'fz', 10, false, 'Kvant fizikasi: fotoeffekt', 'Yorug''lik mayda energiya bo''laklari, ya''ni fotonlardan iborat. Ular metalldan elektronlarni urib chiqaradi.', 'hν = A + mv²/2', 'Foton energiyasi = chiqish ishi + elektron energiyasi.', null, array['fz-3','fz-8']::text[], array['Foton energiyasi E = hν, ya''ni chastotaga bog''liq.','Agar hν chiqish ishi A dan kichik bo''lsa, elektron umuman chiqmaydi.','Yorug''likni kuchaytirish fotonlar sonini oshiradi, ularning energiyasini emas.']::text[], 'Quyosh panellari va avtomatik eshik datchiklari fotoeffektdan foydalanadi.')
+values ('fz-10', 'fz', 10, false, 'Квантовая физика: фотоэффект', 'Свет состоит из маленьких порций энергии — фотонов. Они выбивают электроны из металла.', 'hν = A + mv²/2', 'Энергия фотона = работа выхода + энергия электрона.', null, array['fz-3','fz-8']::text[], array['Энергия фотона E = hν, то есть зависит от частоты.','Если hν меньше работы выхода A, электрон вообще не вылетает.','Более яркий свет увеличивает число фотонов, но не их энергию.']::text[], 'Солнечные панели и датчики автоматических дверей используют фотоэффект.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-10-1', 'fz-10', 1, 'Elektron chiqishi nimaga bog''liq?', array['Yorug''lik chastotasiga','Faqat yorqinlikka','Metall rangiga']::text[], 0, 'Foton energiyasi hν. Chastota yetarli bo''lmasa, elektron chiqmaydi.')
+values ('fz-10-1', 'fz-10', 1, 'От чего зависит, вылетит ли электрон?', array['От частоты света','Только от яркости','От цвета металла']::text[], 0, 'Энергия фотона равна hν. Если частоты не хватает, электрон не вылетает.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-10-2', 'fz-10', 2, 'Foton energiyasi formulasi qaysi?', array['E = hν','E = mgh','E = U·I']::text[], 0, 'h Plank doimiysi, ν chastota.')
+values ('fz-10-2', 'fz-10', 2, 'Какая формула энергии фотона?', array['E = hν','E = mgh','E = U·I']::text[], 0, 'h — постоянная Планка, ν — частота.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-10-3', 'fz-10', 3, 'Yorug''lik yorqinroq bo''lsa, nima ortadi?', array['Fotonlar soni','Har bir foton energiyasi','Chiqish ishi']::text[], 0, 'Yorqinlik fotonlar sonini oshiradi, energiyasini emas.')
+values ('fz-10-3', 'fz-10', 3, 'Свет стал ярче. Что увеличилось?', array['Число фотонов','Энергия каждого фотона','Работа выхода']::text[], 0, 'Яркость увеличивает число фотонов, а не их энергию.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('fz-11', 'fz', 11, false, 'Atom yadrosi', 'Atom markazida proton va neytronlardan iborat kichik yadro bor. Unda juda katta energiya yashiringan.', 'E = mc²', 'Massaning ozgina qismi ham ulkan energiyaga aylanadi.', null, array['fz-3']::text[], array['Yadro proton (+) va neytronlardan (zaryadsiz) iborat.','Radioaktivlik: beqaror yadro alfa, beta yoki gamma nur chiqarib parchalanadi.','Yarim yemirilish davri: yadrolarning yarmi parchalanishiga ketgan vaqt.']::text[], 'Atom elektr stansiyalari uran yadrosining bo''linishidan energiya oladi.')
+values ('fz-11', 'fz', 11, false, 'Атомное ядро', 'В центре атома — маленькое ядро из протонов и нейтронов. В нём скрыта огромная энергия.', 'E = mc²', 'Даже малая часть массы превращается в огромную энергию.', null, array['fz-3']::text[], array['Ядро состоит из протонов (+) и нейтронов (без заряда).','Радиоактивность: неустойчивое ядро распадается, испуская альфа-, бета- или гамма-излучение.','Период полураспада — время, за которое распадается половина ядер.']::text[], 'Атомные электростанции получают энергию от деления ядер урана.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-11-1', 'fz-11', 1, 'Yadro tarkibida nimalar bor?', array['Elektron va proton','Proton va neytron','Faqat elektron']::text[], 1, 'Elektronlar yadro atrofida aylanadi. Yadroda esa proton va neytron bor.')
+values ('fz-11-1', 'fz-11', 1, 'Из чего состоит ядро?', array['Из электронов и протонов','Из протонов и нейтронов','Только из электронов']::text[], 1, 'Электроны вращаются вокруг ядра, а в ядре — протоны и нейтроны.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-11-2', 'fz-11', 2, 'Gamma nurlanish nima?', array['Elektromagnit nurlanish','Proton oqimi','Tovush']::text[], 0, 'Gamma nurlari juda qisqa to''lqinli elektromagnit nurlardir.')
+values ('fz-11-2', 'fz-11', 2, 'Что такое гамма-излучение?', array['Электромагнитное излучение','Поток протонов','Звук']::text[], 0, 'Гамма-лучи — электромагнитное излучение с очень короткой длиной волны.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('fz-11-3', 'fz-11', 3, 'Yarim yemirilish davri 10 kun. 20 kundan keyin yadrolarning qancha qismi qoladi?', array['1/2','1/4','Hech biri']::text[], 1, 'Har 10 kunda yarmi qoladi: 1/2 · 1/2 = 1/4.')
+values ('fz-11-3', 'fz-11', 3, 'Период полураспада 10 дней. Какая часть ядер останется через 20 дней?', array['1/2','1/4','Ничего']::text[], 1, 'Каждые 10 дней остаётся половина: 1/2 · 1/2 = 1/4.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-1', 'km', 1, true, 'Modda va element', 'Hamma narsa moddalardan iborat. Moddalar esa 118 ta elementdan tuziladi.', 'H₂O', 'Suv: 2 ta vodorod va 1 ta kislorod atomi.', null, array[]::text[], array['Element: bir xil atomlardan iborat modda, masalan temir (Fe) yoki kislorod (O).','Birikma: turli elementlar birikkan modda, masalan suv yoki tuz.','Formuladagi kichik son atomlar sonini bildiradi: H₂O da H dan 2 ta bor.']::text[], 'Osh tuzi NaCl ikki elementdan iborat: natriy va xlor.')
+values ('km-1', 'km', 1, true, 'Вещество и элемент', 'Всё вокруг состоит из веществ, а вещества — из 118 химических элементов.', 'H₂O', 'Вода: 2 атома водорода и 1 атом кислорода.', null, array[]::text[], array['Элемент — вещество из одинаковых атомов, например железо (Fe) или кислород (O).','Соединение — вещество из разных элементов, например вода или соль.','Маленькая цифра в формуле — число атомов: в H₂O два атома H.']::text[], 'Поваренная соль NaCl состоит из двух элементов: натрия и хлора.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-1-1', 'km-1', 1, 'CO₂ da nechta kislorod atomi bor?', array['1','2','3']::text[], 1, 'O dan keyingi kichik 2 raqami ikkita kislorod atomini bildiradi.')
+values ('km-1-1', 'km-1', 1, 'Сколько атомов кислорода в CO₂?', array['1','2','3']::text[], 1, 'Маленькая цифра 2 после O означает два атома кислорода.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-1-2', 'km-1', 2, 'Qaysi biri element?', array['Suv','Temir','Tuz']::text[], 1, 'Temir (Fe) faqat bir xil atomlardan iborat.')
+values ('km-1-2', 'km-1', 2, 'Что из этого — элемент?', array['Вода','Железо','Соль']::text[], 1, 'Железо (Fe) состоит только из одинаковых атомов.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-1-3', 'km-1', 3, 'H₂SO₄ da nechta turdagi element bor?', array['3','7','2']::text[], 0, 'H, S va O: 3 xil element.')
+values ('km-1-3', 'km-1', 3, 'Сколько разных элементов в H₂SO₄?', array['3','7','2']::text[], 0, 'H, S и O — 3 элемента.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-2', 'km', 2, true, 'Atom tuzilishi', 'Atom markazida yadro, atrofida elektronlar bor. Protonlar soni qaysi element ekanini belgilaydi.', null, null, 'atom', array[]::text[], array['Proton musbat (+), elektron manfiy (−), neytron zaryadsiz.','Protonlar soni tartib raqami bo''ladi: 6 proton bo''lsa uglerod.','Elektronlar qobiqlarda joylashadi: birinchisiga 2 ta, ikkinchisiga 8 ta sig''adi.']::text[], 'Har bir olmos va qalam grafiti 6 protonli uglerod atomlaridan tuzilgan.')
+values ('km-2', 'km', 2, true, 'Строение атома', 'В центре атома — ядро, вокруг — электроны. Число протонов определяет, какой это элемент.', null, null, 'atom', array[]::text[], array['Протон заряжен положительно (+), электрон — отрицательно (−), нейтрон не заряжен.','Число протонов — это порядковый номер: 6 протонов — углерод.','Электроны располагаются по оболочкам: на первой помещается 2, на второй — 8.']::text[], 'Каждый алмаз и грифель карандаша состоят из атомов углерода с 6 протонами.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-2-1', 'km-2', 1, 'Elementni nima belgilaydi?', array['Neytronlar soni','Protonlar soni','Atom rangi']::text[], 1, 'Protonlar soni o''zgarsa, element ham o''zgaradi.')
+values ('km-2-1', 'km-2', 1, 'Что определяет элемент?', array['Число нейтронов','Число протонов','Цвет атома']::text[], 1, 'Изменится число протонов — изменится и элемент.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-2-2', 'km-2', 2, 'Elektronning zaryadi qanday?', array['Musbat','Manfiy','Zaryadsiz']::text[], 1, 'Elektron manfiy (−), proton musbat (+).')
+values ('km-2-2', 'km-2', 2, 'Какой заряд у электрона?', array['Положительный','Отрицательный','Нет заряда']::text[], 1, 'Электрон отрицательный (−), протон положительный (+).')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-2-3', 'km-2', 3, 'Kislorodda 8 proton bor. Neytral atomda nechta elektron bor?', array['6','8','16']::text[], 1, 'Neytral atomda elektronlar soni protonlar soniga teng.')
+values ('km-2-3', 'km-2', 3, 'У кислорода 8 протонов. Сколько электронов в нейтральном атоме?', array['6','8','16']::text[], 1, 'В нейтральном атоме число электронов равно числу протонов.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-3', 'km', 3, true, 'Davriy jadval', 'Jadvalda elementlar proton soni bo''yicha tartiblangan. Bir ustundagilar o''xshash xossaga ega.', 'Guruh · Davr', 'Ustun guruh, qator esa davr deyiladi.', null, array['km-2']::text[], array['Davr raqami elektron qobiqlar sonini bildiradi.','Guruh raqami tashqi qobiqdagi elektronlar sonini bildiradi.','Chapdagilar metallar, o''ng tepadagilar metallmaslar.']::text[], 'Natriy va kaliy bir guruhda. Ikkalasi ham suv bilan shiddatli reaksiyaga kirishadi.')
+values ('km-3', 'km', 3, true, 'Периодическая таблица', 'Элементы в таблице расставлены по числу протонов. Элементы одного столбца похожи по свойствам.', 'Группа · Период', 'Столбец называют группой, строку — периодом.', null, array['km-2']::text[], array['Номер периода показывает число электронных оболочек.','Номер группы показывает число электронов на внешней оболочке.','Слева — металлы, справа вверху — неметаллы.']::text[], 'Натрий и калий в одной группе. Оба бурно реагируют с водой.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-3-1', 'km-3', 1, 'Uglerod (6 elektron) tashqi qobig''ida nechta elektron bor?', array['2','4','6']::text[], 1, '2 ta birinchi qobiqda, qolgan 4 tasi tashqi qobiqda.')
+values ('km-3-1', 'km-3', 1, 'Сколько электронов на внешней оболочке углерода (6 электронов)?', array['2','4','6']::text[], 1, '2 электрона на первой оболочке, остальные 4 — на внешней.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-3-2', 'km-3', 2, 'Davr raqami nimani bildiradi?', array['Qobiqlar sonini','Neytronlar sonini','Massani']::text[], 0, 'Masalan, 2-davr elementlarida 2 ta qobiq bor.')
+values ('km-3-2', 'km-3', 2, 'Что показывает номер периода?', array['Число оболочек','Число нейтронов','Массу']::text[], 0, 'Например, у элементов 2-го периода 2 оболочки.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-3-3', 'km-3', 3, 'Qaysi biri metall?', array['Natriy','Kislorod','Azot']::text[], 0, 'Natriy jadvalning chap tomonida, u metall.')
+values ('km-3-3', 'km-3', 3, 'Что из этого — металл?', array['Натрий','Кислород','Азот']::text[], 0, 'Натрий стоит в левой части таблицы, это металл.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-4', 'km', 4, true, 'Kimyoviy bog''', 'Atomlar tashqi qobig''ini to''ldirish uchun elektron almashadi yoki elektronni birgalikda ishlatadi.', 'H–H', 'Kovalent bog'': umumiy elektron jufti.', null, array['km-2','km-3']::text[], array['Kovalent bog''da atomlar elektronlarni birgalikda ishlatadi (H₂, CH₄).','Ion bog''da bir atom elektron beradi, ikkinchisi oladi (NaCl).','Uglerod 4 ta bog'' hosil qiladi. Shuning uchun organik moddalar juda ko''p.']::text[], 'Gaz plitadagi metan CH₄ da bitta uglerod to''rtta vodorod bilan bog''langan.')
+values ('km-4', 'km', 4, true, 'Химическая связь', 'Чтобы заполнить внешнюю оболочку, атомы отдают, принимают или делят электроны.', 'H–H', 'Ковалентная связь: общая пара электронов.', null, array['km-2','km-3']::text[], array['В ковалентной связи атомы делят электроны (H₂, CH₄).','В ионной связи один атом отдаёт электрон, другой принимает (NaCl).','Углерод образует 4 связи. Поэтому органических веществ так много.']::text[], 'В метане CH₄ из газовой плиты один атом углерода связан с четырьмя атомами водорода.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-4-1', 'km-4', 1, 'Uglerod odatda nechta bog'' hosil qiladi?', array['2','3','4']::text[], 2, 'Tashqi qobiqda 4 elektron bor, shuning uchun 4 ta bog'' hosil qiladi.')
+values ('km-4-1', 'km-4', 1, 'Сколько связей обычно образует углерод?', array['2','3','4']::text[], 2, 'На внешней оболочке 4 электрона, поэтому 4 связи.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-4-2', 'km-4', 2, 'NaCl da qanday bog'' bor?', array['Kovalent','Ion','Metall']::text[], 1, 'Natriy elektron beradi, xlor oladi: ion bog''.')
+values ('km-4-2', 'km-4', 2, 'Какая связь в NaCl?', array['Ковалентная','Ионная','Металлическая']::text[], 1, 'Натрий отдаёт электрон, хлор принимает: ионная связь.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-4-3', 'km-4', 3, 'H₂ molekulasida qanday bog'' bor?', array['Kovalent','Ion','Vodorod']::text[], 0, 'Ikki vodorod bitta umumiy elektron juftini ishlatadi.')
+values ('km-4-3', 'km-4', 3, 'Какая связь в молекуле H₂?', array['Ковалентная','Ионная','Водородная']::text[], 0, 'Два атома водорода делят одну общую пару электронов.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-5', 'km', 5, true, 'Reaksiya tenglamalari', 'Reaksiyada atomlar yo''qolmaydi, faqat qayta guruhlanadi. Chap va o''ngda atomlar soni teng bo''ladi.', 'CH₄ + 2O₂ → CO₂ + 2H₂O', 'Metanning yonishi.', null, array['km-1']::text[], array['Chap tomonda boshlang''ich moddalar, o''ngda mahsulotlar.','Har bir element atomini ikki tomonda sanab chiqing.','Teng bo''lmasa, formulalar oldiga koeffitsiyent qo''yamiz.']::text[], 'Gaz yonganda karbonat angidrid va suv bug''i chiqadi.')
+values ('km-5', 'km', 5, true, 'Уравнения реакций', 'В реакции атомы не исчезают, а только перегруппировываются. Слева и справа атомов поровну.', 'CH₄ + 2O₂ → CO₂ + 2H₂O', 'Горение метана.', null, array['km-1']::text[], array['Слева — исходные вещества, справа — продукты.','Посчитайте атомы каждого элемента с обеих сторон.','Если не сходится, ставим коэффициенты перед формулами.']::text[], 'Когда горит газ, выделяются углекислый газ и водяной пар.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-5-1', 'km-5', 1, '2H₂ + O₂ → 2H₂O. O''ng tomonda nechta H atomi bor?', array['2','4','6']::text[], 1, '2 ta molekula × 2 ta H = 4 ta.')
+values ('km-5-1', 'km-5', 1, '2H₂ + O₂ → 2H₂O. Сколько атомов H справа?', array['2','4','6']::text[], 1, '2 молекулы × 2 атома H = 4.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-5-2', 'km-5', 2, 'Reaksiyada atomlar bilan nima bo''ladi?', array['Yo''qoladi','Qayta guruhlanadi','Ko''payadi']::text[], 1, 'Massa saqlanish qonuni: atomlar faqat qayta joylashadi.')
+values ('km-5-2', 'km-5', 2, 'Что происходит с атомами в реакции?', array['Исчезают','Перегруппировываются','Размножаются']::text[], 1, 'Закон сохранения массы: атомы только меняют расположение.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-5-3', 'km-5', 3, 'CH₄ + 2O₂ → CO₂ + 2H₂O. Chap tomonda nechta O atomi bor?', array['2','4','3']::text[], 1, '2 ta O₂ molekulasi × 2 = 4 ta kislorod.')
+values ('km-5-3', 'km-5', 3, 'CH₄ + 2O₂ → CO₂ + 2H₂O. Сколько атомов O слева?', array['2','4','3']::text[], 1, '2 молекулы O₂ × 2 = 4 атома кислорода.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-6', 'km', 6, false, 'Uglevodorodlar', 'Faqat uglerod va vodoroddan iborat moddalar. Gaz, benzin va plastmassaning asosi shular.', 'CₙH₂ₙ₊₂', 'Alkanlar formulasi. n = 1 bo''lsa CH₄ (metan).', null, array['km-4','km-5']::text[], array['Alkanlarda faqat oddiy bog''lar bor: metan, etan, propan.','Alkenlarda bitta qo''sh bog'' bor (C=C): etilen.','Nomi uglerod soniga qarab qo''yiladi: met‑ 1, et‑ 2, prop‑ 3, but‑ 4.']::text[], 'Zajigalkadagi gaz butan C₄H₁₀.')
+values ('km-6', 'km', 6, false, 'Углеводороды', 'Вещества только из углерода и водорода. Это основа газа, бензина и пластмасс.', 'CₙH₂ₙ₊₂', 'Формула алканов. При n = 1 — CH₄ (метан).', null, array['km-4','km-5']::text[], array['В алканах только одинарные связи: метан, этан, пропан.','В алкенах есть одна двойная связь (C=C): этилен.','Название зависит от числа атомов углерода: мет‑ 1, эт‑ 2, проп‑ 3, бут‑ 4.']::text[], 'Газ в зажигалке — бутан C₄H₁₀.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-6-1', 'km-6', 1, 'n = 3 bo''lsa, alkan formulasi qanday?', array['C₃H₆','C₃H₈','C₃H₄']::text[], 1, '2n+2 = 8, demak C₃H₈ (propan).')
+values ('km-6-1', 'km-6', 1, 'Какая формула алкана при n = 3?', array['C₃H₆','C₃H₈','C₃H₄']::text[], 1, '2n+2 = 8, значит C₃H₈ (пропан).')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-6-2', 'km-6', 2, 'Etilenda qanday bog'' bor?', array['Faqat oddiy bog''','Qo''sh bog'' C=C','Ion bog''']::text[], 1, 'Etilen alken, unda bitta qo''sh bog'' bor.')
+values ('km-6-2', 'km-6', 2, 'Какая связь есть в этилене?', array['Только одинарные','Двойная C=C','Ионная']::text[], 1, 'Этилен — алкен, в нём одна двойная связь.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-6-3', 'km-6', 3, 'But- qo''shimchasi nechta uglerodni bildiradi?', array['2','3','4']::text[], 2, 'Met 1, et 2, prop 3, but 4.')
+values ('km-6-3', 'km-6', 3, 'Сколько атомов углерода означает корень «бут-»?', array['2','3','4']::text[], 2, 'Мет 1, эт 2, проп 3, бут 4.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-7', 'km', 7, false, 'Spirtlar va fenollar', 'Uglevodorodga −OH guruhi qo''shilsa, spirt hosil bo''ladi.', 'R–OH', 'Gidroksil guruhi spirtning belgisi.', null, array['km-4','km-6']::text[], array['Metanol CH₃OH zaharli, etanol C₂H₅OH esa tibbiyotda ishlatiladi.','−OH guruhi tufayli spirtlar suvda yaxshi eriydi.','Fenolda −OH benzol halqasiga bog''langan.']::text[], 'Dorixonadagi tibbiy spirt bu etanol.')
+values ('km-7', 'km', 7, false, 'Спирты и фенолы', 'Если к углеводороду присоединить группу −OH, получится спирт.', 'R–OH', 'Гидроксильная группа — признак спирта.', null, array['km-4','km-6']::text[], array['Метанол CH₃OH ядовит, а этанол C₂H₅OH используют в медицине.','Благодаря группе −OH спирты хорошо растворяются в воде.','В феноле группа −OH связана с бензольным кольцом.']::text[], 'Медицинский спирт в аптеке — это этанол.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-7-1', 'km-7', 1, 'Spirtning belgisi qaysi guruh?', array['−COOH','−OH','−NH₂']::text[], 1, '−OH, ya''ni gidroksil guruhi.')
+values ('km-7-1', 'km-7', 1, 'Какая группа — признак спирта?', array['−COOH','−OH','−NH₂']::text[], 1, '−OH, то есть гидроксильная группа.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-7-2', 'km-7', 2, 'Tibbiy spirt qaysi?', array['Metanol','Etanol','Fenol']::text[], 1, 'Metanol zaharli, tibbiyotda etanol ishlatiladi.')
+values ('km-7-2', 'km-7', 2, 'Какой спирт медицинский?', array['Метанол','Этанол','Фенол']::text[], 1, 'Метанол ядовит, в медицине используют этанол.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-7-3', 'km-7', 3, 'Etanolning formulasi qaysi?', array['C₂H₅OH','CH₄','CH₃COOH']::text[], 0, 'Ikki uglerodli zanjir va −OH guruhi.')
+values ('km-7-3', 'km-7', 3, 'Какая формула у этанола?', array['C₂H₅OH','CH₄','CH₃COOH']::text[], 0, 'Цепочка из двух атомов углерода и группа −OH.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-8', 'km', 8, false, 'Aldegid va karbon kislotalar', 'Spirt oksidlansa aldegid, aldegid oksidlansa kislota hosil bo''ladi.', 'R–COOH', 'Karboksil guruhi kislotaning belgisi.', null, array['km-7']::text[], array['Aldegidda −CHO guruhi bor, masalan formaldegid.','Karbon kislotada −COOH guruhi bor.','Kislota spirt bilan reaksiyaga kirishib, xushbo''y murakkab efir hosil qiladi.']::text[], 'Oshxonadagi sirka bu sirka kislotaning (CH₃COOH) suvdagi eritmasi.')
+values ('km-8', 'km', 8, false, 'Альдегиды и карбоновые кислоты', 'При окислении спирта получается альдегид, при окислении альдегида — кислота.', 'R–COOH', 'Карбоксильная группа — признак кислоты.', null, array['km-7']::text[], array['В альдегиде есть группа −CHO, например формальдегид.','В карбоновой кислоте есть группа −COOH.','Кислота реагирует со спиртом и образует душистый сложный эфир.']::text[], 'Столовый уксус — это водный раствор уксусной кислоты (CH₃COOH).')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-8-1', 'km-8', 1, 'Sirka kislotaning formulasi qaysi?', array['CH₃OH','CH₃COOH','C₂H₆']::text[], 1, '−COOH guruhi bor, demak bu kislota.')
+values ('km-8-1', 'km-8', 1, 'Какая формула у уксусной кислоты?', array['CH₃OH','CH₃COOH','C₂H₆']::text[], 1, 'Есть группа −COOH, значит это кислота.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-8-2', 'km-8', 2, 'Spirt oksidlansa, avval nima hosil bo''ladi?', array['Aldegid','Alkan','Oqsil']::text[], 0, 'Spirt → aldegid → karbon kislota.')
+values ('km-8-2', 'km-8', 2, 'Что сначала образуется при окислении спирта?', array['Альдегид','Алкан','Белок']::text[], 0, 'Спирт → альдегид → карбоновая кислота.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-8-3', 'km-8', 3, 'Karboksil guruhi qaysi?', array['−COOH','−OH','−NH₂']::text[], 0, '−COOH karbon kislotalarning belgisi.')
+values ('km-8-3', 'km-8', 3, 'Какая группа карбоксильная?', array['−COOH','−OH','−NH₂']::text[], 0, '−COOH — признак карбоновых кислот.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-9', 'km', 9, false, 'Uglevodlar', 'Shakar, kraxmal va sellyuloza o''simliklar hosil qiladigan uglevodlardir.', 'C₆H₁₂O₆', 'Glukoza: tanamiz uchun asosiy yoqilg''i.', null, array['km-7']::text[], array['Monosaxaridlar oddiy shakarlar: glukoza, fruktoza.','Disaxaridlar ikkita bo''lakdan iborat: saxaroza, ya''ni qand.','Polisaxaridlar uzun zanjirlar: kraxmal (non, kartoshka) va sellyuloza (paxta).']::text[], 'Paxta tolasi deyarli toza sellyulozadan iborat.')
+values ('km-9', 'km', 9, false, 'Углеводы', 'Сахар, крахмал и целлюлоза — углеводы, которые образуют растения.', 'C₆H₁₂O₆', 'Глюкоза — главное топливо для нашего организма.', null, array['km-7']::text[], array['Моносахариды — простые сахара: глюкоза, фруктоза.','Дисахариды состоят из двух частей: сахароза, то есть обычный сахар.','Полисахариды — длинные цепи: крахмал (хлеб, картофель) и целлюлоза (хлопок).']::text[], 'Хлопковое волокно почти полностью состоит из целлюлозы.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-9-1', 'km-9', 1, 'Nondagi asosiy uglevod qaysi?', array['Kraxmal','Sellyuloza','Fruktoza']::text[], 0, 'Bug''doy unining asosiy qismi kraxmal.')
+values ('km-9-1', 'km-9', 1, 'Какой углевод главный в хлебе?', array['Крахмал','Целлюлоза','Фруктоза']::text[], 0, 'Основная часть пшеничной муки — крахмал.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-9-2', 'km-9', 2, 'Glukozaning formulasi qaysi?', array['C₆H₁₂O₆','C₁₂H₂₂O₁₁','CH₄']::text[], 0, 'C₁₂H₂₂O₁₁ bu saxaroza, ya''ni qand.')
+values ('km-9-2', 'km-9', 2, 'Какая формула у глюкозы?', array['C₆H₁₂O₆','C₁₂H₂₂O₁₁','CH₄']::text[], 0, 'C₁₂H₂₂O₁₁ — это сахароза, то есть сахар.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-9-3', 'km-9', 3, 'Paxta tolasi asosan nimadan iborat?', array['Kraxmal','Sellyuloza','Oqsil']::text[], 1, 'Paxta deyarli toza sellyuloza.')
+values ('km-9-3', 'km-9', 3, 'Из чего в основном состоит хлопковое волокно?', array['Из крахмала','Из целлюлозы','Из белка']::text[], 1, 'Хлопок — почти чистая целлюлоза.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-10', 'km', 10, false, 'Aminlar va oqsillar', 'Aminokislotalar oqsillarning g''ishtlari. Ularda ham −NH₂, ham −COOH guruhi bor.', 'H₂N–CH₂–COOH', 'Glitsin: eng oddiy aminokislota.', null, array['km-4','km-8']::text[], array['Aminlarda −NH₂ guruhi bor.','Aminokislotalar peptid bog'' (−CO−NH−) orqali zanjirga ulanadi.','Uzun zanjir buralib oqsilni hosil qiladi: mushak, soch, fermentlar.']::text[], 'Tuxum qizdirilganda oqsil buzilib qotadi. Buni denaturatsiya deyiladi.')
+values ('km-10', 'km', 10, false, 'Амины и белки', 'Аминокислоты — кирпичики белков. В них есть и группа −NH₂, и группа −COOH.', 'H₂N–CH₂–COOH', 'Глицин — простейшая аминокислота.', null, array['km-4','km-8']::text[], array['В аминах есть группа −NH₂.','Аминокислоты соединяются в цепь пептидной связью (−CO−NH−).','Длинная цепь сворачивается и образует белок: мышцы, волосы, ферменты.']::text[], 'При нагревании яйца белок разрушается и затвердевает. Это называется денатурацией.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-10-1', 'km-10', 1, 'Aminokislotada qaysi guruhlar bor?', array['−OH va −CHO','−NH₂ va −COOH','Faqat −OH']::text[], 1, 'Amino guruh −NH₂ va karboksil guruh −COOH.')
+values ('km-10-1', 'km-10', 1, 'Какие группы есть в аминокислоте?', array['−OH и −CHO','−NH₂ и −COOH','Только −OH']::text[], 1, 'Аминогруппа −NH₂ и карбоксильная группа −COOH.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-10-2', 'km-10', 2, 'Aminokislotalarni qaysi bog'' ulaydi?', array['Peptid bog''','Ion bog''','Qo''sh bog''']::text[], 0, '−CO−NH− peptid bog''i.')
+values ('km-10-2', 'km-10', 2, 'Какая связь соединяет аминокислоты?', array['Пептидная','Ионная','Двойная']::text[], 0, '−CO−NH− — пептидная связь.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-10-3', 'km-10', 3, 'Tuxum qizdirilganda oqsil bilan nima bo''ladi?', array['Denaturatsiyaga uchraydi','Shakarga aylanadi','Bug''lanadi']::text[], 0, 'Oqsil zanjiri buziladi va qotadi.')
+values ('km-10-3', 'km-10', 3, 'Что происходит с белком при нагревании яйца?', array['Денатурация','Превращается в сахар','Испаряется']::text[], 0, 'Цепь белка разрушается, и он затвердевает.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.lessons (id, subject, num, foundation, title, gist, big_formula, big_note, sim, prereqs, steps, life)
-values ('km-11', 'km', 11, false, 'Polimerlar', 'Polimer bu bir xil kichik bo''laklarning (monomerlarning) uzun zanjiri.', '(−CH₂−CH₂−)ₙ', 'Polietilen: minglab etilen bo''laklari.', null, array['km-6']::text[], array['Monomer: kichik molekula, masalan etilen CH₂=CH₂.','Polimerlanish: qo''sh bog'' ochilib, bo''laklar zanjirga ulanadi.','Tabiiy polimerlar (kraxmal, oqsil) va sun''iy polimerlar (polietilen, kapron) bor.']::text[], 'Sellofan paket polietilendan, kiyimdagi kapron esa sun''iy polimerdan qilingan.')
+values ('km-11', 'km', 11, false, 'Полимеры', 'Полимер — длинная цепь из одинаковых маленьких звеньев (мономеров).', '(−CH₂−CH₂−)ₙ', 'Полиэтилен — тысячи звеньев этилена.', null, array['km-6']::text[], array['Мономер — маленькая молекула, например этилен CH₂=CH₂.','Полимеризация: двойная связь раскрывается, и звенья соединяются в цепь.','Бывают природные полимеры (крахмал, белок) и синтетические (полиэтилен, капрон).']::text[], 'Пакет сделан из полиэтилена, а капрон в одежде — синтетический полимер.')
 on conflict (id) do update set subject=excluded.subject, num=excluded.num, foundation=excluded.foundation, title=excluded.title,
   gist=excluded.gist, big_formula=excluded.big_formula, big_note=excluded.big_note, sim=excluded.sim,
   prereqs=excluded.prereqs, steps=excluded.steps, life=excluded.life, updated_at=now();
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-11-1', 'km-11', 1, 'Polietilen qaysi monomerdan olinadi?', array['Metan','Etilen','Glukoza']::text[], 1, 'Etilendagi C=C bog''i ochilib, uzun zanjir hosil bo''ladi.')
+values ('km-11-1', 'km-11', 1, 'Из какого мономера получают полиэтилен?', array['Метан','Этилен','Глюкоза']::text[], 1, 'Связь C=C в этилене раскрывается, и образуется длинная цепь.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-11-2', 'km-11', 2, 'Qaysi biri tabiiy polimer?', array['Polietilen','Kraxmal','Kapron']::text[], 1, 'Kraxmalni o''simliklar hosil qiladi.')
+values ('km-11-2', 'km-11', 2, 'Какой полимер природный?', array['Полиэтилен','Крахмал','Капрон']::text[], 1, 'Крахмал образуют растения.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 insert into public.questions (id, lesson_id, num, prompt, options, answer, explain)
-values ('km-11-3', 'km-11', 3, 'Polimerning kichik bo''lagi nima deyiladi?', array['Monomer','Polimer','Izomer']::text[], 0, 'Mono- bitta, poli- ko''p degani.')
+values ('km-11-3', 'km-11', 3, 'Как называется маленькое звено полимера?', array['Мономер','Полимер','Изомер']::text[], 0, '«Моно» — один, «поли» — много.')
 on conflict (id) do update set prompt=excluded.prompt, options=excluded.options, answer=excluded.answer, explain=excluded.explain;
 commit;

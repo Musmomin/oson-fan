@@ -1,4 +1,4 @@
-// Server bilan aloqa. Supabase sozlanmagan bo'lsa, hammasi qurilmada ishlaydi.
+// Связь с сервером. Если Supabase не настроен, всё работает на устройстве.
 import { CONFIG } from "./config.js";
 import { LESSONS } from "./data.js";
 import { store } from "./store.js";
@@ -17,18 +17,18 @@ const listeners = new Set();
 export const onChange = fn => listeners.add(fn);
 const emit = () => listeners.forEach(fn => fn());
 
-// ---------- Xatolarni o'zbekchaga o'girish ----------
+// ---------- Перевод ошибок на русский ----------
 export function humanError(e) {
   const m = String(e?.message || e || "");
-  if (/Invalid login credentials/i.test(m)) return "Login yoki parol noto'g'ri.";
-  if (/already registered|already exists|duplicate key.*username/i.test(m)) return "Bu login band. Boshqasini tanlang.";
-  if (/Password should be at least/i.test(m)) return "Parol kamida 6 belgidan iborat bo'lsin.";
-  if (/Email not confirmed/i.test(m)) return "Hisob hali tasdiqlanmagan. Administratorga murojaat qiling.";
-  if (/class_not_found/.test(m)) return "Bunday kodli sinf topilmadi.";
-  if (/teacher_only|forbidden/.test(m)) return "Bu amal faqat o'qituvchi uchun.";
-  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Internet yo'q. Keyinroq urinib ko'ring.";
-  if (/rate limit/i.test(m)) return "Juda ko'p urinish. Bir daqiqadan keyin qayta urinib ko'ring.";
-  return "Xatolik: " + m;
+  if (/Invalid login credentials/i.test(m)) return "Неверный логин или пароль.";
+  if (/already registered|already exists|duplicate key.*username/i.test(m)) return "Этот логин занят. Выберите другой.";
+  if (/Password should be at least/i.test(m)) return "Пароль должен быть не короче 6 символов.";
+  if (/Email not confirmed/i.test(m)) return "Аккаунт ещё не подтверждён. Обратитесь к администратору.";
+  if (/class_not_found/.test(m)) return "Класс с таким кодом не найден.";
+  if (/teacher_only|forbidden/.test(m)) return "Это действие доступно только учителю.";
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Нет интернета. Попробуйте позже.";
+  if (/rate limit/i.test(m)) return "Слишком много попыток. Повторите через минуту.";
+  return "Ошибка: " + m;
 }
 
 const toEmail = u => `${u.trim().toLowerCase()}@${CONFIG.emailDomain}`;

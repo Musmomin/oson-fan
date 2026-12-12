@@ -1,6 +1,6 @@
 // Oflayn ishlash: ilova fayllari keshda saqlanadi.
 // Yangi versiya chiqarganda VERSION ni oshiring.
-const VERSION = "oson-fan-v2";
+const VERSION = "oson-fan-v3";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/tokens.css", "./css/app.css",

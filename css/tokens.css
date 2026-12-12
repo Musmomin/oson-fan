@@ -1,71 +1,74 @@
-/* Oson fan dizayn tizimi: tokenlar
-   Mavzu: <html data-theme="light|dark">; atribut bo'lmasa tizim sozlamasi tanlanadi.
-   Fan rangi: <body class="fz|km"> --c tokenini almashtiradi. */
+/* Дизайн-система «Oson fan»: токены
+   Тема: <html data-theme="light|dark">; без атрибута — как в системе.
+   Цвет предмета: <body class="fz|km"> меняет токен --c. */
 
 :root {
-  /* Shrift */
-  --font: "Literata", Georgia, "Times New Roman", serif;
-  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 20px; --fs-xl: 26px;
-  --fs-h1: clamp(30px, 4.4vw, 48px);
-  /* Oraliq */
+  /* Шрифты: оба с полной поддержкой кириллицы */
+  --font: "Golos Text", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Unbounded", "Golos Text", "Segoe UI", sans-serif;
+  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 19px; --fs-xl: 24px;
+  --fs-h1: clamp(28px, 4vw, 44px);
+  /* Отступы */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
-  /* Burchak */
-  --r-s: 8px; --r-m: 12px; --r-l: 18px; --r-full: 999px;
-  /* Tegish nishoni (Apple HIG: kamida 44px) */
+  /* Скругления */
+  --r-s: 10px; --r-m: 14px; --r-l: 22px; --r-full: 999px;
+  /* Зона нажатия (Apple HIG: не меньше 44px) */
   --tap: 44px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
-  /* Yorug' mavzu */
+  /* Светлая тема */
   color-scheme: light;
   --bg: #ffffff;
-  --surface: #f4f6f9;
-  --surface-2: #eaeef4;
-  --ink: #10131a;
-  --mute: #5a6170;
-  --line: #e1e5ec;
-  --fz: #0b4f8a;        /* fizika: prussiya ko'ki */
-  --km: #c1121f;        /* kimyo: karmin */
-  --ok: #0e7a3e;
-  --warn: #a15c00;
-  --on-c: #ffffff;      /* rangli fon ustidagi matn */
-  --glow: #ffd23f;
-  --shadow: 0 1px 2px rgba(16, 19, 26, .06), 0 8px 24px rgba(16, 19, 26, .08);
+  --surface: #f3f4f7;
+  --surface-2: #e8eaf0;
+  --ink: #0e1015;
+  --mute: #5b6170;
+  --line: #e2e4ea;
+  --grid: rgba(14, 16, 21, .05);   /* «миллиметровка» на фоне моделей */
+  --fz: #2f4ff0;        /* физика: электрический кобальт */
+  --km: #e0452b;        /* химия: киноварь */
+  --ok: #12a150;
+  --warn: #b26a00;
+  --on-c: #ffffff;      /* текст на цветном фоне */
+  --glow: #ffcf33;
+  --shadow: 0 1px 2px rgba(14, 16, 21, .06), 0 10px 30px rgba(14, 16, 21, .08);
   --c: var(--fz);
 }
 
-/* Tungi mavzu */
+/* Тёмная тема */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1217;
-  --surface: #171c24;
-  --surface-2: #202733;
-  --ink: #e8ebf1;
-  --mute: #9aa3b2;
-  --line: #2a313d;
-  --fz: #5aa9ec;
-  --km: #ff6b74;
+  --bg: #0e1015;
+  --surface: #171a22;
+  --surface-2: #222632;
+  --ink: #eef0f5;
+  --mute: #9aa1b2;
+  --line: #2a2f3c;
+  --grid: rgba(255, 255, 255, .05);
+  --fz: #8096ff;
+  --km: #ff7a5e;
   --ok: #4fd08a;
   --warn: #f2b45a;
-  --on-c: #0f1217;
-  --glow: #ffd23f;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  --on-c: #0e1015;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .4);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #0f1217;
-    --surface: #171c24;
-    --surface-2: #202733;
-    --ink: #e8ebf1;
-    --mute: #9aa3b2;
-    --line: #2a313d;
-    --fz: #5aa9ec;
-    --km: #ff6b74;
+    --bg: #0e1015;
+    --surface: #171a22;
+    --surface-2: #222632;
+    --ink: #eef0f5;
+    --mute: #9aa1b2;
+    --line: #2a2f3c;
+    --grid: rgba(255, 255, 255, .05);
+    --fz: #8096ff;
+    --km: #ff7a5e;
     --ok: #4fd08a;
     --warn: #f2b45a;
-    --on-c: #0f1217;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+    --on-c: #0e1015;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .4);
   }
 }
 

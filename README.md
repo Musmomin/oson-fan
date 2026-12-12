@@ -1,10 +1,10 @@
 # Oson fan
 
-Fizika va kimyoni noldan 11-sinf darajasigacha o'rgatadigan ilova. Telefon, planshet va kompyuterda ishlaydi. iPhone'da bosh ekranga qo'shilsa, oddiy ilova kabi ochiladi va internetsiz ham ishlaydi.
+Fizika va kimyoni noldan 11-sinf darajasigacha o'rgatadigan ilova. Ilova tili: rus tili. Telefon, planshet va kompyuterda ishlaydi. iPhone'da bosh ekranga qo'shilsa, oddiy ilova kabi ochiladi va internetsiz ham ishlaydi.
 
 - **Frontend:** PWA (HTML, CSS, JS modullari). Yig'ish (build) bosqichi kerak emas.
 - **Backend:** Supabase: Postgres, Auth, RLS va RPC funksiyalari.
-- **Dizayn tizimi:** yorug' va tungi mavzu, `css/tokens.css`. Namuna sahifa: `design.html`.
+- **Dizayn tizimi:** yorug' va tungi mavzu, `css/tokens.css`; shriftlar Unbounded (sarlavha) va Golos Text (matn). Namuna sahifa: `design.html`.
 
 ## Imkoniyatlar
 

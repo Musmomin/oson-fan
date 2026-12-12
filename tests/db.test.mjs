@@ -56,7 +56,7 @@ ok((await as(T, "select count(*)::int c from progress")).rows[0].c === 0, "a'zo 
 await as(S, `select join_class('${cls.code.toLowerCase()}')`);
 ok((await as(T, "select count(*)::int c from progress")).rows[0].c === 2, "a'zo bo'lgach o'qituvchi natijani ko'radi");
 const rep = (await as(T, `select * from class_report('${cls.id}')`)).rows;
-ok(rep.length === 1 && rep[0].fz_done === 1 && rep[0].weak_lesson === "Mexanik tebranishlar", "class_report: " + JSON.stringify(rep[0]));
+ok(rep.length === 1 && rep[0].fz_done === 1 && rep[0].weak_lesson === "Механические колебания", "class_report: " + JSON.stringify(rep[0]));
 await fails(X, `select * from class_report('${cls.id}')`, "begona class_report ko'ra olmaydi");
 await fails(S, "select join_class('ZZZZZZ')", "noto'g'ri kod rad etiladi");
 ok((await as(S, "select count(*)::int c from classes")).rows[0].c === 1 && (await as(X, "select count(*)::int c from classes")).rows[0].c === 0, "sinfni faqat a'zo/o'qituvchi ko'radi");
