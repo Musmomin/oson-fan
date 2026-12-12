@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oson fan dizayn tizimi</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:0}
+.pair>section{padding:28px max(4vw,16px);background:var(--bg);color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0 24px}
+.sw div{border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);font-size:var(--fs-xs)}
+.sw i{display:block;height:56px}
+.sw span{display:block;padding:6px 8px}
+.demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 22px}
+h3{font-size:var(--fs-m);margin:18px 0 4px}
+</style>
+</head>
+<body class="fz">
+<header><a class="brand" href="./">Oson fan</a><span>Dizayn tizimi</span></header>
+<div class="page" style="max-width:1240px">
+  <h1>Yorug' va tungi mavzu</h1>
+  <p class="gist">Barcha ranglar <code>css/tokens.css</code> dagi tokenlardan olinadi. Mavzu <code>&lt;html data-theme&gt;</code> bilan tanlanadi: <code>light</code>, <code>dark</code> yoki atributsiz (tizim sozlamasi). Fan rangi <code>--c</code> tokeni orqali almashadi: fizika ko'k, kimyo qizil.</p>
+</div>
+<div class="pair" id="pair"></div>
+<template id="tpl">
+  <h2></h2>
+  <h3>Ranglar</h3>
+  <div class="sw">
+    <div><i style="background:var(--bg)"></i><span>--bg fon</span></div>
+    <div><i style="background:var(--surface)"></i><span>--surface karta</span></div>
+    <div><i style="background:var(--surface-2)"></i><span>--surface-2</span></div>
+    <div><i style="background:var(--ink)"></i><span>--ink matn</span></div>
+    <div><i style="background:var(--mute)"></i><span>--mute izoh</span></div>
+    <div><i style="background:var(--line)"></i><span>--line chiziq</span></div>
+    <div><i style="background:var(--fz)"></i><span>--fz fizika</span></div>
+    <div><i style="background:var(--km)"></i><span>--km kimyo</span></div>
+    <div><i style="background:var(--ok)"></i><span>--ok to'g'ri</span></div>
+  </div>
+  <h3>Tugmalar</h3>
+  <div class="demo"><button class="btn go">Asosiy</button><button class="btn">Oddiy</button><button class="btn line">Chiziqli</button><button class="btn link">Havola</button></div>
+  <h3>Belgilar</h3>
+  <div class="demo"><a class="chip" href="#">Elektr toki</a><a class="chip ok" href="#">✓ Energiya</a></div>
+  <h3>Test variantlari</h3>
+  <div class="opts" style="margin-bottom:22px"><button class="opt">Oddiy holat</button><button class="opt y">To'g'ri javob</button><button class="opt n">Xato javob</button></div>
+  <h3>Qadamlar va izoh</h3>
+  <ol class="steps"><li><span>1</span><p>Har bir dars uchta qisqa qadamdan iborat.</p></li></ol>
+  <div class="life"><b>Hayotda</b>Kundalik misol shu chiziq bilan ajratiladi.</div>
+  <h3>Forma</h3>
+  <label class="field"><span>Login</span><input placeholder="ali_11b"><small>16px: iPhone'da kattalashib ketmaydi</small></label>
+  <h3>Karta va ko'rsatkich</h3>
+  <div class="card"><div class="stats"><div class="stat"><b>6 / 11</b><span>Fizika</span><div class="meter"><span style="width:55%"></span></div></div></div></div>
+</template>
+<div class="page" style="max-width:1240px">
+  <h2>Qoidalar</h2>
+  <ul>
+    <li>Tegish nishoni kamida 44px (<code>--tap</code>), forma maydonlari 16px shrift.</li>
+    <li>Matn har doim fonga nisbatan aniq: yorug'da to'q, tungi mavzuda och.</li>
+    <li>Rangli fon ustidagi matn <code>--on-c</code> tokenidan oladi.</li>
+    <li>iPhone chekkalari: <code>env(safe-area-inset-*)</code> sarlavha va pastki qismda hisobga olinadi.</li>
+    <li>Harakatni kamaytirish sozlamasi yoqilgan bo'lsa, animatsiyalar o'chadi.</li>
+  </ul>
+</div>
+<script>
+{
+  const tpl = document.getElementById("tpl"), pair = document.getElementById("pair");
+  [["light", "Yorug' mavzu"], ["dark", "Tungi mavzu"]].forEach(([t, name]) => {
+    // Har bir ustun o'z mavzusini oladi: tokenlarni shu ustun uchun qayta e'lon qilamiz
+    const s = document.createElement("section");
+    s.append(tpl.content.cloneNode(true));
+    s.querySelector("h2").textContent = name;
+    s.dataset.theme = t;
+    pair.append(s);
+  });
+  // [data-theme] tokenlari :root ga yozilgan, shuning uchun ustunlarga nusxa ko'chiramiz
+  const css = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
+    .filter(r => r.selectorText === ':root[data-theme="dark"]' || r.selectorText === ":root")
+    .map(r => r.cssText.replace(':root[data-theme="dark"]', 'section[data-theme="dark"]').replace(/^:root/, 'section[data-theme="light"]')).join("\n");
+  const st = document.createElement("style"); st.textContent = css + "\nsection[data-theme]{--c:var(--fz)}"; document.head.append(st);
+}
+</script>
+</body>
+</html>

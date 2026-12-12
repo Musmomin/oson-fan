@@ -1,0 +1,11 @@
+{
+  "name": "oson-fan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fizika va kimyoni noldan 11-sinfgacha o'rgatadigan PWA (Supabase backend)",
+  "scripts": {
+    "seed": "node scripts/gen-seed.mjs",
+    "dev": "npx --yes serve -l 5173 ."
+  }
+}

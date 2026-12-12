@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oson fan</title>
+<meta name="description" content="Fizika va kimyoni noldan 11-sinf darajasigacha oson o'rgatadigan ilova.">
+<meta name="theme-color" content="#0b4f8a">
+<meta name="color-scheme" content="light dark">
+<!-- iPhone: bosh ekranga qo'shilganda ilova bo'lib ochiladi -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Oson fan">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Mavzuni chizishdan oldin qo'yamiz, sahifa "miltillamasin"
+  try { var t = JSON.parse(localStorage.getItem("osonfan:v2") || "{}").theme; if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body class="fz">
+<header>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="5.5"/><ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-60 16 16)"/></svg>
+    Oson fan</a>
+  <div class="seg" role="group" aria-label="Fan">
+    <button id="s-fz" type="button" aria-pressed="true">Fizika</button>
+    <button id="s-km" type="button" aria-pressed="false">Kimyo</button>
+  </div>
+  <div class="prog" title="O'tilgan darslar"><i><span id="bar"></span></i><span id="cnt">0 / 0</span></div>
+  <div class="tools">
+    <span class="sync" id="sync" aria-live="polite"></span>
+    <button class="icon-btn" id="theme" type="button" aria-label="Mavzu"></button>
+    <a class="icon-btn" id="me" href="#profil" aria-label="Profil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+  </div>
+</header>
+<div class="banner" id="ios" hidden>
+  <p>iPhone'da ilova qilib o'rnating: Safari'da pastdagi <b>Ulashish</b> tugmasini bosing, keyin <b>Bosh ekranga qo'shish</b>ni tanlang.</p>
+  <button class="btn line" id="ios-x" type="button">Tushunarli</button>
+</div>
+<div class="wrap">
+  <aside id="side" aria-label="Darslar"></aside>
+  <main id="main"><p class="muted">Yuklanmoqda…</p></main>
+</div>
+<noscript><p style="padding:16px">Ilova ishlashi uchun JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
