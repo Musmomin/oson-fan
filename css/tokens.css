@@ -1,6 +1,6 @@
 /* Дизайн-система «Oson fan»: токены
    Тема: <html data-theme="light|dark">; без атрибута — как в системе.
-   Цвет предмета: <body class="fz|km"> меняет токен --c. */
+   Цвет предмета: <body class="fz|km|mt|it|hi|en"> меняет токен --c. */
 
 :root {
   /* Шрифты: оба с полной поддержкой кириллицы */
@@ -27,6 +27,10 @@
   --grid: rgba(14, 16, 21, .05);   /* «миллиметровка» на фоне моделей */
   --fz: #0a7d44;        /* физика: зелёный */
   --km: #d42a36;        /* химия: красный */
+  --mt: #1f5fd6;        /* математика: синий */
+  --it: #7a3fe0;        /* информатика: фиолетовый */
+  --hi: #a35a00;        /* история: охра */
+  --en: #0b7f8c;        /* английский: бирюзовый */
   --ok: #0a7d44;
   --bad: #d42a36;       /* неверный ответ */
   --warn: #b26a00;
@@ -48,6 +52,10 @@
   --grid: rgba(255, 255, 255, .05);
   --fz: #3ccf7f;
   --km: #ff6b72;
+  --mt: #78a6ff;
+  --it: #b794ff;
+  --hi: #f0a640;
+  --en: #3fd0dc;
   --ok: #3ccf7f;
   --bad: #ff6b72;
   --warn: #f2b45a;
@@ -67,6 +75,10 @@
     --grid: rgba(255, 255, 255, .05);
     --fz: #3ccf7f;
     --km: #ff6b72;
+    --mt: #78a6ff;
+    --it: #b794ff;
+    --hi: #f0a640;
+    --en: #3fd0dc;
     --ok: #3ccf7f;
     --bad: #ff6b72;
     --warn: #f2b45a;
@@ -77,3 +89,10 @@
 
 body.fz { --c: var(--fz); }
 body.km { --c: var(--km); }
+body.mt { --c: var(--mt); }
+body.it { --c: var(--it); }
+body.hi { --c: var(--hi); }
+body.en { --c: var(--en); }
+/* Fan belgisi (nuqta, teg, statistika): --s */
+.s-fz { --s: var(--fz); } .s-km { --s: var(--km); } .s-mt { --s: var(--mt); }
+.s-it { --s: var(--it); } .s-hi { --s: var(--hi); } .s-en { --s: var(--en); }

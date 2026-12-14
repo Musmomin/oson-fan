@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oson fan</title>
-<meta name="description" content="Приложение, которое просто объясняет физику и химию с нуля до уровня 11 класса.">
+<meta name="description" content="Oson fan: fizika, kimyo, matematika, informatika, tarix va ingliz tili noldan 11-sinfgacha. Физика, химия, математика, информатика, история и английский.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <!-- iPhone: после добавления на экран «Домой» открывается как приложение -->
@@ -21,8 +21,9 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
 <script>
-  // Ставим тему до отрисовки, чтобы страница не мигала
-  try { var t = JSON.parse(localStorage.getItem("osonfan:v2") || "{}").theme; if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  // Mavzu va tilni chizishdan oldin qo'yamiz, sahifa miltillamasin
+  try { var s = JSON.parse(localStorage.getItem("osonfan:v2") || "{}"); if (s.theme === "light" || s.theme === "dark") document.documentElement.dataset.theme = s.theme;
+    if (s.lang === "uz" || s.lang === "ru") document.documentElement.lang = s.lang; } catch (e) {}
 </script>
 </head>
 <body class="fz">
@@ -30,27 +31,28 @@
   <a class="brand" href="#">
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="3" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="5.5"/><ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-60 16 16)"/></svg>
     Oson fan</a>
-  <div class="seg" role="group" aria-label="Предмет">
-    <button id="s-fz" type="button" aria-pressed="true">Физика</button>
-    <button id="s-km" type="button" aria-pressed="false">Химия</button>
-  </div>
-  <div class="prog" title="Пройдено уроков"><i><span id="bar"></span></i><span id="cnt">0 / 0</span></div>
+  <div class="prog" id="prog"><i><span id="bar"></span></i><span id="cnt">0 / 0</span></div>
   <div class="tools">
     <span class="sync" id="sync" aria-live="polite"></span>
-    <button class="icon-btn" id="theme" type="button" aria-label="Тема"></button>
-    <a class="icon-btn" id="me" href="#profil" aria-label="Профиль">
+    <div class="lang" id="lang" role="group"><button id="l-uz" type="button" lang="uz">UZ</button><button id="l-ru" type="button" lang="ru">RU</button></div>
+    <button class="icon-btn" id="theme" type="button"></button>
+    <a class="icon-btn" id="teach" href="#ustoz" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>
+      <b class="badge" id="badge" hidden></b></a>
+    <a class="icon-btn" id="me" href="#profil">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
   </div>
+  <nav class="seg subjects" id="subjects"></nav>
 </header>
 <div class="banner" id="ios" hidden>
-  <p>Установите как приложение: в Safari нажмите <b>Поделиться</b> внизу экрана, затем выберите <b>На экран «Домой»</b>.</p>
-  <button class="btn line" id="ios-x" type="button">Понятно</button>
+  <p id="ios-t"></p>
+  <button class="btn line" id="ios-x" type="button"></button>
 </div>
 <div class="wrap">
-  <aside id="side" aria-label="Уроки"></aside>
-  <main id="main"><p class="muted">Загрузка…</p></main>
+  <aside id="side" aria-label="Darslar / Уроки"></aside>
+  <main id="main"><p class="muted">…</p></main>
 </div>
-<noscript><p style="padding:16px">Для работы приложения нужно включить JavaScript.</p></noscript>
+<noscript><p style="padding:16px">JavaScript yoqilishi kerak. Нужно включить JavaScript.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>

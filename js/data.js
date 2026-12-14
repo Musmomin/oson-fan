@@ -2,6 +2,10 @@
 // 1) приложение читает его, если сервер не подключён (или нет интернета);
 // 2) scripts/gen-seed.mjs строит из него supabase/seed.sql.
 // После изменения содержания запустите `node scripts/gen-seed.mjs`.
+// Здесь: физика и химия на русском. Их узбекский текст — в data-uz.js,
+// остальные предметы (на двух языках) — в data-more.js.
+import { UZ } from "./data-uz.js";
+import { MORE } from "./data-more.js";
 
 const Q = (q, o, a, e) => ({ q, o, a, e });
 
@@ -227,5 +231,16 @@ export const LESSONS = [
        Q("Как называется маленькое звено полимера?", ["Мономер", "Полимер", "Изомер"], 0, "«Моно» — один, «поли» — много.")] },
 ];
 
-// Устойчивые id вопросов: "fz-6-2"
-LESSONS.forEach(l => l.qs.forEach((q, i) => { q.id = `${l.id}-${i + 1}`; }));
+// Урок из data-more.js → тот же формат: русский текст в основных полях, узбекский в l.uz
+const qsOf = (qs, a) => qs.map(([q, o, e], i) => ({ q, o, a: a?.[i], e }));
+for (const m of MORE) {
+  const { ru, uz } = m;
+  LESSONS.push({ id: m.id, sub: m.sub, n: m.n, p: m.p, pre: m.pre, sim: m.sim,
+    t: ru.t, g: ru.g, big: ru.big, s: ru.s, life: ru.life, qs: qsOf(ru.qs, m.a),
+    uz: { t: uz.t, g: uz.g, big: uz.big, s: uz.s, life: uz.life, qs: qsOf(uz.qs) } });
+}
+for (const l of LESSONS) {
+  if (!l.uz && UZ[l.id]) { const u = UZ[l.id]; l.uz = { ...u, qs: qsOf(u.qs) }; }
+  // Устойчивые id вопросов: "fz-6-2"
+  l.qs.forEach((q, i) => { q.id = `${l.id}-${i + 1}`; });
+}

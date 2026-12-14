@@ -1,12 +1,12 @@
 // Интерактивные модели. mount() рисует HTML в root и возвращает функцию очистки.
-const EL = ["", ["Водород", "H"], ["Гелий", "He"], ["Литий", "Li"], ["Бериллий", "Be"], ["Бор", "B"],
-  ["Углерод", "C"], ["Азот", "N"], ["Кислород", "O"], ["Фтор", "F"], ["Неон", "Ne"]];
+import { t } from "./i18n.js";
+const SYM = ["", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne"];
 const fmt = x => (+x.toFixed(2)).toString().replace(".", ",");
 
 export function mount(type, root) {
   const $ = s => root.querySelector(s);
   if (type === "ohm") {
-    root.innerHTML = `<svg viewBox="0 0 400 220" role="img" aria-label="Электрическая цепь из батареи, резистора и лампочки">
+    root.innerHTML = `<svg viewBox="0 0 400 220" role="img" aria-label="${t("sim.ohmAria")}">
       <rect x="40" y="40" width="320" height="140" rx="14" fill="none" stroke="currentColor" stroke-width="4"/>
       <rect x="20" y="85" width="40" height="50" rx="6" fill="var(--c)"/>
       <text x="40" y="116" text-anchor="middle" fill="var(--on-c)" font-size="14" font-weight="700">U</text>
@@ -17,13 +17,13 @@ export function mount(type, root) {
       <circle cx="200" cy="40" r="18" fill="var(--surface)" stroke="currentColor" stroke-width="3"/>
       <path d="M192 44q8-14 16 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <div class="ctl">
-        <label>Напряжение U<input type="range" id="u" min="1" max="24" value="12"><output id="uo"></output></label>
-        <label>Сопротивление R<input type="range" id="r" min="1" max="20" value="4"><output id="ro"></output></label>
+        <label>${t("sim.U")}<input type="range" id="u" min="1" max="24" value="12"><output id="uo"></output></label>
+        <label>${t("sim.R")}<input type="range" id="r" min="1" max="20" value="4"><output id="ro"></output></label>
       </div><p class="read" id="ohmr" aria-live="polite"></p>`;
     const f = () => {
       const U = +$("#u").value, R = +$("#r").value, I = U / R;
-      $("#uo").textContent = U + " В"; $("#ro").textContent = R + " Ом";
-      $("#ohmr").innerHTML = `Сила тока: <strong>I = ${U} / ${R} = ${fmt(I)} А</strong>. Увеличьте напряжение — лампа загорится ярче.`;
+      $("#uo").textContent = U + " " + t("sim.V"); $("#ro").textContent = R + " " + t("sim.Om");
+      $("#ohmr").innerHTML = t("sim.ohm", U, R, fmt(I));
       $("#glow").setAttribute("r", 14 + Math.min(I, 12) * 4);
       $("#glow").setAttribute("opacity", Math.min(.15 + I / 10, .9));
     };
@@ -32,16 +32,16 @@ export function mount(type, root) {
   }
 
   if (type === "ind") {
-    root.innerHTML = `<svg viewBox="0 0 400 230" role="img" aria-label="Катушка, магнит и гальванометр">
+    root.innerHTML = `<svg viewBox="0 0 400 230" role="img" aria-label="${t("sim.indAria")}">
       <g fill="none" stroke="var(--c)" stroke-width="6">${[0, 1, 2, 3, 4, 5].map(k => `<ellipse cx="${210 + k * 18}" cy="110" rx="9" ry="46"/>`).join("")}</g>
       <path d="M300 150v40h-60M210 150v40h-20" fill="none" stroke="currentColor" stroke-width="3"/>
       <g transform="translate(215 196)"><path d="M-36 0a36 36 0 0 1 72 0z" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
       <line id="ndl" x1="0" y1="0" x2="0" y2="-30" stroke="var(--km)" stroke-width="3" stroke-linecap="round"/><circle r="4" fill="currentColor"/></g>
       <g id="mag"><rect x="0" y="94" width="50" height="32" rx="3" fill="var(--km)"/><rect x="50" y="94" width="50" height="32" rx="3" fill="var(--fz)"/>
       <text x="25" y="116" text-anchor="middle" fill="#fff" font-weight="700">N</text><text x="75" y="116" text-anchor="middle" fill="#fff" font-weight="700">S</text></g></svg>
-      <div class="ctl"><label>Положение магнита<input type="range" id="mp" min="0" max="100" value="10"><output id="mpo"></output></label></div>
-      <div class="nav" style="margin-top:6px"><button class="btn line" id="auto" type="button">Автодвижение</button></div>
-      <p class="read" id="indr" aria-live="polite">Двигайте магнит медленно, потом быстро и смотрите на стрелку.</p>`;
+      <div class="ctl"><label>${t("sim.mag")}<input type="range" id="mp" min="0" max="100" value="10"><output id="mpo"></output></label></div>
+      <div class="nav" style="margin-top:6px"><button class="btn line" id="auto" type="button">${t("sim.auto")}</button></div>
+      <p class="read" id="indr" aria-live="polite">${t("sim.indStart")}</p>`;
     let last = +$("#mp").value, v = 0, auto = false, t0 = 0, raf = 0, prevMsg = "";
     const tick = ts => {
       if (auto) { t0 = t0 || ts; $("#mp").value = 50 + 45 * Math.sin((ts - t0) / 600); }
@@ -53,25 +53,25 @@ export function mount(type, root) {
       const ang = Math.max(-70, Math.min(70, v * 16 * Math.exp(-(d ** 2))));
       $("#ndl").setAttribute("transform", `rotate(${ang})`);
       const msg = Math.abs(ang) < 1
-        ? "Магнит стоит или далеко от катушки: поток не меняется, <strong>тока нет</strong>."
-        : `Поток меняется: <strong>ток ${ang > 0 ? "вправо" : "влево"}</strong>, сила ${Math.round(Math.abs(ang) / 70 * 10) * 10}%. Смените направление — стрелка отклонится в другую сторону.`;
+        ? t("sim.indNone")
+        : t("sim.indCur", ang > 0, Math.round(Math.abs(ang) / 70 * 10) * 10);
       if (msg !== prevMsg) { $("#indr").innerHTML = msg; prevMsg = msg; }
       raf = requestAnimationFrame(tick);
     };
-    $("#auto").onclick = () => { auto = !auto; t0 = 0; $("#auto").textContent = auto ? "Остановить" : "Автодвижение"; };
+    $("#auto").onclick = () => { auto = !auto; t0 = 0; $("#auto").textContent = auto ? t("sim.stop") : t("sim.auto"); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }
 
   if (type === "atom") {
-    root.innerHTML = `<svg viewBox="0 0 400 260" role="img" aria-label="Модель атома: ядро и электронные оболочки">
+    root.innerHTML = `<svg viewBox="0 0 400 260" role="img" aria-label="${t("sim.atomAria")}">
       <circle cx="200" cy="130" r="60" fill="none" stroke="var(--line)" stroke-width="2"/>
       <circle cx="200" cy="130" r="105" fill="none" stroke="var(--line)" stroke-width="2"/>
       <g id="nuc"></g><g id="els"></g></svg>
       <div class="ctl">
-        <label>Протоны<input type="range" id="pn" min="1" max="10" value="6"><output id="pno"></output></label>
-        <label>Нейтроны<input type="range" id="nn" min="0" max="12" value="6"><output id="nno"></output></label>
-        <label>Электроны<input type="range" id="en" min="0" max="10" value="6"><output id="eno"></output></label>
+        <label>${t("sim.p")}<input type="range" id="pn" min="1" max="10" value="6"><output id="pno"></output></label>
+        <label>${t("sim.n")}<input type="range" id="nn" min="0" max="12" value="6"><output id="nno"></output></label>
+        <label>${t("sim.e")}<input type="range" id="en" min="0" max="10" value="6"><output id="eno"></output></label>
       </div><p class="read" id="atr" aria-live="polite"></p>`;
     const f = () => {
       const p = +$("#pn").value, n = +$("#nn").value, e = +$("#en").value;
@@ -90,8 +90,8 @@ export function mount(type, root) {
         el += `<circle cx="${x}" cy="${y}" r="8" fill="var(--fz)"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" fill="#fff">−</text>`;
       }
       $("#els").innerHTML = el;
-      const q = p - e, [nm, sy] = EL[p];
-      $("#atr").innerHTML = `Это <strong>${nm} (${sy})</strong>, порядковый номер ${p}, масса ≈ ${p + n}. ${q === 0 ? "Атом нейтрален." : `Это ион с зарядом ${q > 0 ? "+" : "−"}${Math.abs(q)}.`} Красные шарики — протоны, серые — нейтроны, зелёные — электроны.`;
+      const q = p - e;
+      $("#atr").innerHTML = t("sim.atom", t("sim.el")[p], SYM[p], p, p + n, q);
     };
     ["#pn", "#nn", "#en"].forEach(id => $(id).oninput = f); f();
     return () => {};

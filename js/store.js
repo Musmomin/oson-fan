@@ -1,6 +1,7 @@
 // Qurilmadagi holat (localStorage). Xato bersa (masalan, Safari maxfiy rejimi) xotirada ishlaydi.
 const KEY = "osonfan:v2";
-const blank = () => ({ theme: "auto", last: { fz: "fz-1", km: "km-1" }, progress: {}, pending: [], lessons: null, iosHint: false });
+const blank = () => ({ theme: "auto", lang: null, last: {}, progress: {}, pending: [], lessons: null, lessonsV: 0, iosHint: false,
+  seen: {} /* ustoz: oxirgi ko'rilgan natija vaqti, foydalanuvchi bo'yicha */ });
 
 let mem;
 try { mem = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { mem = blank(); }

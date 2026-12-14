@@ -1,8 +1,8 @@
 {
-  "name": "Oson fan: физика и химия",
+  "name": "Oson fan",
   "short_name": "Oson fan",
-  "description": "Физика и химия с нуля до уровня 11 класса",
-  "lang": "ru",
+  "description": "Fizika, kimyo, matematika, informatika, tarix va ingliz tili: noldan 11-sinfgacha",
+  "lang": "uz",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

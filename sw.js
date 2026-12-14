@@ -1,10 +1,11 @@
 // Oflayn ishlash: ilova fayllari keshda saqlanadi.
 // Yangi versiya chiqarganda VERSION ni oshiring.
-const VERSION = "oson-fan-v4";
+const VERSION = "oson-fan-v5";
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/tokens.css", "./css/app.css",
-  "./js/app.js", "./js/api.js", "./js/store.js", "./js/sims.js", "./js/data.js", "./js/config.js",
+  "./js/app.js", "./js/api.js", "./js/store.js", "./js/sims.js", "./js/i18n.js",
+  "./js/data.js", "./js/data-uz.js", "./js/data-more.js", "./js/config.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
 ];
