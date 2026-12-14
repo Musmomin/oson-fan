@@ -23,7 +23,7 @@ Fizika, kimyo, matematika, informatika, tarix va ingliz tilini noldan 11-sinf da
 
 - Supabase loyihasi: `rzjccqtnuvzegpekkthc` ("Fizika Dars" tashkiloti). Sxema, huquqlar va 22 ta dars yuklangan, email tasdiqlash o'chirilgan.
 - `js/config.js` shu loyihaga ulangan.
-- **2026-12-14:** `20261214000000_subjects_i18n_teacher.sql` migratsiyasi va yangi `seed.sql` hali serverda bajarilmagan. Avval ularni bajaring, keyin saytni yangilang.
+- **2026-12-14:** 2-migratsiya va 46 darsli seed serverda bajarilgan.
 - Sinov hisoblari: `sinov_oquvchi` (o'quvchi) va `sinov_ustoz` (o'qituvchi, "11-B sinov" sinfi bilan). Parollari `.env.test` faylida, u gitga kirmaydi. Haqiqiy foydalanishdan oldin bu hisoblarni Authentication → Users bo'limidan o'chirib tashlang.
 
 ## 1. Supabase'ni sozlash (yangi loyiha uchun)
